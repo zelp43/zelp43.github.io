@@ -50,11 +50,8 @@
         <p class="hero-desc">People who reported a bug get a build here that fixes it ahead of the next official release.</p>
       </section>
       <div class="status" data-when="none">
-        <span class="status-dot" aria-hidden="true"></span>
-        <div>
-          <p class="status-title">No fix build available</p>
-          <p class="status-copy"><strong>Selecta Tool <span data-version>v2.2</span></strong> is the current stable release, and there's no fix build newer than it. If you were sent this link and expected a build, email <a href="mailto:info@selectahub.com">info@selectahub.com</a>.</p>
-        </div>
+        <p class="status-title">No fix build available right now</p>
+        <p class="status-copy">The stable release is the one to use: <strong><span data-version>v2.3.5</span> on Mac</strong> and <strong><span data-windows-version>v2.2.2</span> on Windows</strong>. Get it from the update link that came with your purchase. If you were expecting a fix build, email <a href="mailto:info@selectahub.com">info@selectahub.com</a>.</p>
       </div>
       <div data-when="live" hidden>
       <div class="notes">
@@ -73,12 +70,12 @@
           <span class="dl-sub">No fix build available</span>
           <a class="btn-dl" aria-disabled="true">Not available</a>
         </div>
-        <!-- No Windows fix builds: Windows is not actively developed, so
-             this card stays off for good rather than waiting on a link. -->
+        <!-- No Windows fix builds: this card stays off and is not wired to a
+             link in downloads.js. -->
         <div class="dl-card is-off">
           <span class="dl-icon"><svg aria-hidden="true" viewBox="0 0 88 88" xmlns="http://www.w3.org/2000/svg" fill="currentColor"><path d="M0 12.402l35.687-4.86.016 34.423-35.67.203zm35.67 33.529l.028 34.453L.028 75.48.026 45.7zm4.326-39.025L87.314 0v41.527l-47.318.376zm47.329 39.349l-.011 41.34-47.318-6.678-.066-34.739z"/></svg></span>
           <span class="dl-name">Windows</span>
-          <span class="dl-sub">Unavailable · not actively developed</span>
+          <span class="dl-sub">No fix build available</span>
           <a class="btn-dl" aria-disabled="true">Not available</a>
         </div>
       </div>

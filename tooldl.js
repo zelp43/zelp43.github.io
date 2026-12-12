@@ -6,6 +6,7 @@
 // straight off R2: nothing has to be uploaded to each Gumroad product.
 //
 //   data-version            → filled with "v" + APP_VERSION
+//   data-windows-version    → filled with "v" + WINDOWS_VERSION
 //   data-dl="mac_silicon"   → href set to DOWNLOADS.mac_silicon (any key works)
 //   <body data-build="beta"> or "fix"
 //                           → the Mac card reads BETA_DOWNLOADS.mac or
@@ -17,6 +18,11 @@
   if (typeof APP_VERSION !== 'undefined') {
     document.querySelectorAll('[data-version]').forEach(function(n) {
       n.textContent = 'v' + APP_VERSION;
+    });
+  }
+  if (typeof WINDOWS_VERSION !== 'undefined') {
+    document.querySelectorAll('[data-windows-version]').forEach(function(n) {
+      n.textContent = 'v' + WINDOWS_VERSION;
     });
   }
 
