@@ -1,4 +1,4 @@
-const APP_VERSION = '2.3.5';
+const APP_VERSION = '2.3.6';
 
 // Version of the shipping Windows build. Normally the same as APP_VERSION.
 // The "Windows is behind" notice on the site appears automatically whenever
