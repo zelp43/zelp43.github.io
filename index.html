@@ -1,1276 +1,337 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8"/>
-  <link rel="icon" type="image/png" href="favicon-64.png"/>
-  <link rel="apple-touch-icon" href="logo-mark-180.png"/>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Selecta Hub · DJ Tools &amp; Resources</title>
-  <meta property="og:type" content="website"/>
-  <meta property="og:url" content="https://selectahub.com"/>
-  <meta property="og:title" content="Selecta Hub: The Ultimate DJ Resource"/>
-  <meta property="og:description" content="DJ tools, crates, and sound effects built for serious DJs."/>
-  <meta property="og:image" content="https://selectahub.com/og-social-card.png"/>
-  <meta name="twitter:card" content="summary_large_image"/>
-  <meta name="description" content="DJ tools, crates, and sound effects built for serious DJs. Selecta Tool, Crates, Sound FX and more."/>
-  <link rel="canonical" href="https://selectahub.com/"/>
-  <link rel="preload" as="image" href="serato-hero-bg-1600.jpg"/>
-  <link rel="preload" as="image" href="selecta-tool-studio-hero.jpg"/>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"/>
-  <link rel="stylesheet" href="site.css"/>
-  <script src="site.js" defer></script>
-  <style>
-    :root {
-      --black:    #0a0a0a;
-      --card:     #111111;
-      --card-2:   #161616;
-      --border:   #222222;
-      --border-h: #333333;
-      --text:     #f5f5f5;
-      --muted:    #9a9a9a;
-      --green:    #2ecc40;
-      --gold:     #ffc107;
-      --wa:       #25d366;
-      --plus:     #b9a3ff;
-      --sc:       #ff5500;
-    }
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    html.is-animating,
-    html.is-animating body { overflow: hidden; }
-    body {
-      background: var(--black);
-      color: var(--text);
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      -webkit-font-smoothing: antialiased;
-      position: relative;
-    }
-    /* Sits above .bg-photo (z-index -2) and below the content, so the black
-       runs edge to edge instead of stopping at the 1180px .wrap column and
-       letting the photo bleed down both gutters. The flat tint is the last
-       layer, so the green and gold glows still read on top of it. */
-    body::before {
-      content: '';
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      background:
-        radial-gradient(circle at top left, rgba(46,204,64,0.12), transparent 34%),
-        radial-gradient(circle at 82% 18%, rgba(255,193,7,0.08), transparent 28%),
-        linear-gradient(180deg, rgba(0,0,0,0.16), rgba(0,0,0,0.42)),
-        linear-gradient(rgba(10,10,10,0.82), rgba(10,10,10,0.82));
-      z-index: -1;
-    }
-    .bg-photo {
-      position: fixed; inset: 0; z-index: -2;
-      background: url('serato-hero-bg-1600.jpg') center center / cover no-repeat;
-      filter: blur(4px) brightness(0.55);
-      opacity: 0.5;
-      transform: scale(1.1) translate3d(var(--bg-shift-x, 0px), var(--bg-shift-y, 0px), 0);
-      transition: transform 0.5s ease-out;
-    }
-    a { color: inherit; }
-    /* The page tint now lives on body::before, full-bleed; the column itself
-       is transparent so the two can't disagree at the gutter edge. */
-    .wrap { max-width: 1180px; margin: 0 auto; padding: 0 40px; background: transparent; }
-    @media (max-width: 640px) { .wrap { padding: 0 22px; } }
+<!DOCTYPE html><html lang="en-US"><head><meta charset="utf-8">
 
-    .intro-screen {
-      position: fixed; inset: 0; z-index: 900;
-      display: grid; place-items: center;
-      background:
-        radial-gradient(circle at center, rgba(20,20,20,0.72), rgba(6,6,6,0.98)),
-        linear-gradient(145deg, rgba(46,204,64,0.14), rgba(255,193,7,0.05));
-      transition: opacity 0.5s ease, visibility 0.5s ease;
-    }
-    .intro-screen.hidden { opacity: 0; visibility: hidden; }
-    .intro-mark {
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
-      transform: translateY(18px) scale(0.96);
-      opacity: 0;
-      transition: transform 0.75s cubic-bezier(.2,.8,.2,1), opacity 0.55s ease;
-    }
-    .intro-screen.is-ready .intro-mark { transform: translateY(0) scale(1); opacity: 1; }
-    .intro-mark img {
-      width: 70px; height: 70px; object-fit: contain;
-      filter: drop-shadow(0 0 22px rgba(46,204,64,0.35));
-      animation: intro-float 2.8s ease-in-out infinite;
-      transition: transform 0.45s ease, filter 0.45s ease, opacity 0.45s ease;
-    }
-    .intro-screen.is-exit .intro-mark img {
-      transform: scale(4.6);
-      filter: blur(18px) drop-shadow(0 0 26px rgba(46,204,64,0.25));
-      opacity: 0;
-    }
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap"><link rel="canonical" href="https://selectahub.com/">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a0a08"><title>Selecta Hub | DJ tools &amp; resources</title>
+<meta property="og:site_name" content="Selecta Hub">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Selecta Hub | DJ tools &amp; resources">
+<meta property="og:description" content="Selecta Hub: DJ tools, a music pool and sound FX for serious DJs.">
+<meta property="og:url" content="https://selectahub.com/">
+<meta property="og:image" content="https://selectahub.com/assets/img/og/home.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://selectahub.com/assets/img/og/home.jpg">
 
-    /* ── MARQUEE ── */
-    .marquee { background: var(--card); border-bottom: 1px solid var(--border); overflow: hidden; white-space: nowrap; padding: 9px 0; }
-    .marquee-track { display: inline-block; padding-left: 100%; animation: scroll 28s linear infinite; font-size: 0.72rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); }
-    .marquee-track span { margin: 0 22px; }
-    .marquee-track span.g { color: var(--green); }
-    .marquee-track span.y { color: var(--gold); }
-    @keyframes scroll { 0% { transform: translateX(0); } 100% { transform: translateX(-100%); } }
-
-    /* ── HEADER ── */
-    header { padding: 26px 0 0; position: sticky; top: 0; z-index: 200; background: var(--black); }
-    .head-row { display: flex; align-items: center; justify-content: space-between; }
-    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
-    .brand img { width: 34px; height: 34px; object-fit: contain; }
-    .brand-word { font-size: 1.05rem; font-weight: 800; letter-spacing: 0.5px; color: var(--text); }
-    nav { display: flex; gap: 30px; }
-    .nav-link { font-size: 0.82rem; font-weight: 600; text-decoration: none; color: var(--muted); position: relative; padding-bottom: 2px; }
-    .nav-link::after { content: ''; position: absolute; left: 0; right: 100%; bottom: 0; height: 1.5px; background: var(--green); transition: right 0.25s ease; }
-    .nav-link:hover { color: var(--text); }
-    .nav-link:hover::after { right: 0; }
-    .nav-link-disabled { pointer-events: none !important; opacity: 0.3; }
-    .head-rule { height: 1px; background: var(--border); margin-top: 22px; }
-    .hamburger {
-      display: none; position: relative; align-items: center; justify-content: center; width: 46px; height: 46px;
-      cursor: pointer; padding: 0; background: rgba(26,26,26,0.94);
-      border: 1px solid rgba(255,255,255,0.12); border-radius: 15px; outline: none;
-      box-shadow: 0 12px 28px rgba(0,0,0,0.3);
-      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); transition: transform 0.22s ease, border-color 0.22s ease, background 0.22s ease;
-    }
-    .hamburger:hover { transform: translateY(-1px); border-color: rgba(255,255,255,0.22); background: rgba(34,34,34,0.96); }
-    .hamburger span {
-      display: block; position: absolute; width: 20px; height: 2px; border-radius: 999px;
-      background: rgba(245,245,245,0.92);
-      transition: transform 0.32s cubic-bezier(.22,1,.36,1), opacity 0.22s ease, width 0.22s ease;
-    }
-    .hamburger span:nth-child(1) { transform: translateY(-6px); }
-    .hamburger span:nth-child(2) { transform: translateY(0); }
-    .hamburger span:nth-child(3) { transform: translateY(6px); }
-    .hamburger.open span:nth-child(1) { transform: translateY(0) rotate(45deg); }
-    .hamburger.open span:nth-child(2) { opacity: 0; width: 0; }
-    .hamburger.open span:nth-child(3) { transform: translateY(0) rotate(-45deg); }
-    @media (max-width: 640px) { nav { display: none; } .hamburger { display: flex; } }
-
-    .mobile-menu {
-      position: fixed; top: var(--menu-top, 100px); right: 16px; left: auto; bottom: auto; width: min(272px, calc(100vw - 32px));
-      max-height: calc(100dvh - var(--menu-top, 100px) - 16px); overflow-y: auto; -webkit-overflow-scrolling: touch;
-      padding: 14px; background: linear-gradient(180deg, rgba(34,34,34,0.94), rgba(10,10,10,0.97));
-      border: 1px solid rgba(255,255,255,0.12); border-radius: 24px; box-shadow: 0 28px 70px rgba(0,0,0,0.42), inset 0 1px 0 rgba(255,255,255,0.08);
-      backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); z-index: 500; display: flex; flex-direction: column;
-      align-items: stretch; justify-content: flex-start; gap: 4px; opacity: 0; visibility: hidden; pointer-events: none;
-      transform: translate3d(0, -14px, 0) scale(0.96); transform-origin: top right;
-      transition: opacity 0.22s ease, transform 0.32s cubic-bezier(.22,1,.36,1), visibility 0.22s ease;
-    }
-    .mobile-menu.open { opacity: 1; visibility: visible; pointer-events: auto; transform: translate3d(0, 0, 0) scale(1); }
-    .mobile-link { font-size: 0.98rem; font-weight: 800; letter-spacing: -0.01em; color: var(--muted); text-decoration: none; padding: 11px 12px; border-radius: 12px; text-align: left; transition: background 0.18s ease, color 0.18s ease, transform 0.18s ease; }
-    .mobile-link:hover { color: var(--text); }
-    .mobile-link:hover, .mobile-link:focus-visible { background: rgba(255,255,255,0.05); color: var(--text); transform: translateX(2px); }
-    .mobile-socials { display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: 14px; padding-top: 14px; border-top: 1px solid rgba(255,255,255,0.08); }
-    .mobile-social-btn {
-      display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 10px;
-      background: var(--card-2); border: 1px solid var(--border); color: var(--muted); text-decoration: none;
-    }
-    .mobile-social-btn:hover { border-color: var(--border-h); color: var(--text); }
-    .mobile-social-btn svg { width: 18px; height: 18px; fill: currentColor; }
-
-    /* ── HERO ── */
-    .hero { padding: 70px 0 46px; }
-    .hero-kicker { font-size: 0.75rem; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: var(--green); margin-bottom: 18px; }
-    .hero-title-sm { font-size: clamp(2.2rem, 4.6vw, 3.2rem); font-weight: 900; letter-spacing: -0.03em; line-height: 1.02; text-transform: uppercase; color: var(--text); margin-bottom: 18px; }
-    .hero-title-sm .g { color: var(--green); }
-    .hero-foot { display: flex; justify-content: space-between; align-items: flex-end; gap: 30px; margin-top: 30px; flex-wrap: wrap; }
-    .hero-desc { max-width: 420px; font-size: 1rem; color: var(--muted); line-height: 1.65; }
-    .hero-tag { font-size: 0.75rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); text-align: right; white-space: nowrap; }
+<link rel="icon" type="image/png" href="assets/img/favicon-64.png">
+<link rel="apple-touch-icon" href="assets/img/logo-mark-180.png">
+<meta name="description" content="Selecta Hub: DJ tools, a music pool and sound FX for serious DJs.">
 
 
-    /* ── HERO INTRO-PRICING NOTE ── */
-    .hero-countdown {
-      margin-top: 16px; font-size: 0.78rem; font-weight: 500; color: var(--muted);
-      text-shadow: 0 1px 8px rgba(0,0,0,0.7);
-    }
-    /* Trailing ". .. ..." that cycles, so the line reads as live without a clock.
-       Three real dots on staggered opacity rather than an animated ::after
-       `content` (which Firefox won't animate). The dots always occupy their
-       space, so the text in front of them never shifts. */
-    .hero-ellipsis { font-weight: 700; color: #cfcfcf; letter-spacing: 0.12em; }
-    .hero-ellipsis i {
-      font-style: normal; opacity: 0;
-      animation: heroDots 1.8s steps(1, end) infinite;
-    }
-    .hero-ellipsis i:nth-child(2) { animation-delay: 0.45s; }
-    .hero-ellipsis i:nth-child(3) { animation-delay: 0.90s; }
-    @keyframes heroDots {
-      0%, 75% { opacity: 1; }
-      75.01%, 100% { opacity: 0; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .hero-ellipsis i { opacity: 1; animation: none; }
-    }
-    @media (max-width: 640px) {
-      .hero-countdown { text-align: center; }
-    }
 
-    /* ── SOUNDCLOUD ── */
-    .soundcloud {
-      display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 26px;
-      margin-bottom: 46px; padding: 26px 28px; border-radius: 14px;
-      border: 1px solid var(--border); text-decoration: none; color: var(--text);
-      background: linear-gradient(120deg, rgba(255,85,0,0.10), rgba(22,22,22,0.9) 46%, var(--card));
-      transition: border-color 0.18s, transform 0.18s;
-    }
-    a.soundcloud:hover { border-color: var(--sc); transform: translateY(-3px); }
-    .soundcloud-logo { width: 58px; height: auto; flex-shrink: 0; }
-    .soundcloud-kicker { font-size: 0.65rem; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; color: var(--sc); margin-bottom: 6px; }
-    .soundcloud h3 { font-size: 1.18rem; font-weight: 800; letter-spacing: -0.01em; margin-bottom: 6px; }
-    .soundcloud p { font-size: 0.85rem; color: var(--muted); line-height: 1.55; max-width: 460px; }
-    .soundcloud .go {
-      display: inline-flex; align-items: center; gap: 6px; white-space: nowrap;
-      font-weight: 800; font-size: 0.75rem; letter-spacing: 0.3px; text-transform: uppercase; color: var(--sc);
-    }
-    .soundcloud .go .arrow { transition: transform 0.2s; }
-    a.soundcloud:hover .go .arrow { transform: translateX(4px); }
-    a.soundcloud:hover h3 { color: var(--sc); }
-    @media (max-width: 700px) {
-      .soundcloud { grid-template-columns: 1fr; gap: 14px; text-align: left; }
-      .soundcloud-logo { width: 46px; }
-    }
+<script>/* INTRO TITLES ARE OFF. To bring them back, change the next line to window.SHOW_INTRO=true */window.SHOW_INTRO=false;</script>
+<script>(function(d){var c='js';try{if(matchMedia('(prefers-reduced-motion: reduce)').matches)c+=' rm';else if(window.SHOW_INTRO&&!sessionStorage.getItem('tscc-ttl'))c+=' ttl-on'}catch(e){}d.className=c})(document.documentElement)</script>
+<link rel="preload" href="assets/img/selecta-tool-logo-sm.png" as="image">
+<link href="assets/fonts/druk-condensed-super.woff2" as="font" type="font/woff2" rel="preload">
+<style>
+html{scroll-behavior:smooth}
+.news{scroll-margin-top:var(--hd,64px)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+/* faster intro titles + keep italic glyph edges from being clipped by the line-reveal mask */
+html.js.ttl-on:not(.rm) .ttl{animation:ttl-off .2s linear .9s forwards!important}
+.ttl p:nth-of-type(1){animation:card .25s steps(1) .05s!important}
+.ttl p:nth-of-type(2){animation:card .2s steps(1) .25s!important}
+.ttl p:nth-of-type(3){animation:card .25s steps(1) .45s!important}
+.ttl p:nth-of-type(4){animation:card .3s steps(1) .65s!important}
+.ln{padding-inline:.12em!important;margin-inline:-.12em!important}
+.hd__word{font-size:clamp(34px,4.2vw,46px)!important}
+.hd__logo,.hd__logo:hover,.hd__logo *{text-decoration:none!important;border-bottom:0!important;background-image:none!important}
+.hero__cta{display:flex;flex-wrap:nowrap!important;gap:clamp(4px,1.2vw,10px);max-width:100%}
+.hero__cta .btn{font-size:clamp(17px,5.4vw,28px)!important;padding:.5em clamp(5px,1.6vw,14px) .4em!important;letter-spacing:.03em!important;white-space:nowrap;flex:0 1 auto;min-width:0;min-height:0!important;gap:.6em}
+.hero__cta .btn span{letter-spacing:inherit}
+.hero__cta{display:grid!important;grid-template-columns:repeat(4,auto);justify-content:start;gap:clamp(6px,1.2vw,10px)!important}
+.hero__cta .btn--tool{grid-column:1/-1;justify-self:start;overflow:hidden}
+@media(min-width:700px){.hero__cta{grid-template-columns:repeat(5,auto)!important}.hero__cta .btn--tool{grid-column:auto}}
+/* sleek segmented nav strip */
+html body .hero__cta.hero__cta{display:flex!important;flex-wrap:nowrap;gap:0!important;width:max-content;max-width:100%;border:1px solid var(--cream);background:none}
+html body .hero__cta .btn.btn{flex:1 1 auto;background:none!important;box-shadow:none!important;color:var(--cream);border-radius:0!important;font-size:clamp(11px,3.3vw,15px)!important;letter-spacing:.06em!important;padding:20px clamp(6px,2.6vw,26px)!important;min-height:0!important;overflow:visible;justify-content:center}
+html body .hero__cta .btn.btn:after{display:block;left:auto;width:1px;transform:none;transition:none;background:linear-gradient(var(--cream) 0 7px,transparent 7px calc(100% - 7px),var(--cream) calc(100% - 7px))}
+html body .hero__cta .btn.btn:last-child:after{display:none}
+html body .hero__cta .btn.btn span{padding:3px 7px 2px;transition:background .15s,color .15s}
+html body .hero__cta .btn.btn:hover span,html body .hero__cta .btn.btn:focus-visible span{background:var(--cream);color:var(--ink)}
+/* logo sits inside the label so the hover background covers both; negative margins keep the strip height */
+html body .hero__cta .btn--tool img{display:block;flex:none;width:36px;height:36px}
+html body .hero__cta .btn.btn.btn--tool span{display:flex;align-items:center;gap:6px;margin-block:-9px -8px;padding:2px 8px 2px 4px}
+@media(max-width:699px){html body .hero__cta .btn--tool img{width:22px;height:22px}html body .hero__cta .btn.btn{letter-spacing:.03em!important}html body .hero__cta .btn.btn span{padding-inline:2px}html body .hero__cta .btn.btn.btn--tool span{gap:3px;margin-block:-5px -4px;padding:2px 3px 2px 2px}}
+@media(max-width:359px){html body .hero__cta .btn--tool img{width:18px;height:18px}html body .hero__cta .btn.btn{font-size:10px!important;letter-spacing:0!important}html body .hero__cta .btn.btn.btn--tool span{margin-block:-4px -3px}}
+html body .hero__cta .btn--tool.btn span{color:var(--orange)}
+html body .hero__cta .btn--tool.btn:hover span,html body .hero__cta .btn--tool.btn:focus-visible span{color:var(--ink)}
+@keyframes jit{0%,100%{transform:translate(0)}15%{transform:translate(-2px,1px)}30%{transform:translate(2px,-1px)}45%{transform:translate(-1px,-2px)}60%{transform:translate(2px,1px)}75%{transform:translate(-2px,0)}90%{transform:translate(1px,-1px)}}
+html body .hero__cta .btn.btn:not(.btn--tool):hover span,html body .hero__cta .btn.btn:not(.btn--tool):focus-visible span{animation:jit .25s steps(1) infinite}
+@media(prefers-reduced-motion:reduce){html body .hero__cta .btn.btn span{animation:none!important}}
+@media(min-width:700px){html body .hero__cta .btn.btn{font-size:clamp(16px,1.35vw,20px)!important;padding:20px clamp(14px,1.8vw,28px)!important;letter-spacing:.05em!important}html body .hero__cta .btn.btn span{padding:4px 10px 3px}}
+@media(max-width:699px){html body .hero__cta.hero__cta{width:100%}html body .hero__cta .btn.btn{padding:16px 2px!important}html body .hero__cta .btn.btn span{padding:3px 4px 2px}}
+.tool-promo{padding-block:clamp(56px,8vw,112px)}
+.tool-promo__grid{display:grid;gap:clamp(28px,4vw,56px);align-items:center}
+@media(min-width:900px){.tool-promo__grid{grid-template-columns:1.05fr 1fr}.tool-promo__meta{grid-column:1/-1}}
+.tool-promo__form{display:grid;gap:8px;padding:clamp(20px,2.6vw,34px);border:1px solid var(--line);background:rgba(0,0,0,.35)}
+.tool-promo__fh{font:900 clamp(30px,3vw,44px)/1 var(--druk);text-transform:uppercase;color:var(--cream);margin:0}
+.tool-promo__fs{color:var(--mute);font-size:14px;margin:0 0 8px}
+.tool-promo__form label{font:700 10.5px var(--wide);letter-spacing:.1em;text-transform:uppercase;color:var(--mute);margin-top:6px}
+.tool-promo__form input,.tool-promo__form select,.tool-promo__form textarea{width:100%;background:rgba(238,239,198,.05);border:1px solid var(--line);color:var(--cream);font:400 16px/1.4 var(--text);padding:13px 14px;border-radius:0;appearance:none;-webkit-appearance:none}
+.tool-promo__form select{background-image:linear-gradient(45deg,transparent 50%,var(--cream) 50%),linear-gradient(135deg,var(--cream) 50%,transparent 50%);background-position:calc(100% - 20px) 50%,calc(100% - 14px) 50%;background-size:6px 6px;background-repeat:no-repeat}
+.tool-promo__form select option{background:#14140f;color:var(--cream)}
+.tool-promo__form textarea{resize:vertical;min-height:120px}
+.tool-promo__form input:focus,.tool-promo__form select:focus,.tool-promo__form textarea:focus{outline:0;border-color:var(--orange)}
+.tool-promo__form .btn{margin-top:14px;justify-self:start;font-size:clamp(20px,1.8vw,26px)!important;padding:.5em 1.2em .4em!important;min-height:0!important}
+/* compact contact form */
+html body .tool-promo__form{gap:4px;padding:clamp(14px,1.8vw,22px);max-width:460px;width:100%;justify-self:end}
+html body .tool-promo__fh{font-size:clamp(24px,2.2vw,32px)}
+html body .tool-promo__fs{font-size:13px;margin:0 0 4px}
+html body .tool-promo__form label{font-size:9.5px;margin-top:4px}
+html body .tool-promo__form input,html body .tool-promo__form select,html body .tool-promo__form textarea{font-size:14px;padding:8px 10px}
+html body .tool-promo__form textarea{min-height:72px;rows:3}
+html body .tool-promo__form .btn{margin-top:8px;font-size:clamp(14px,1.2vw,16px)!important;padding:.6em 1.2em .5em!important}
+@media(max-width:899px){html body .tool-promo__form{max-width:none;justify-self:stretch}}
+.tool-promo__fn{min-height:1.2em;margin:4px 0 0;color:var(--mute);font-size:14px}
+.tool-promo__brand{display:flex;align-items:center;gap:14px;margin:0 0 clamp(18px,2.4vw,28px)}
+.tool-promo__brand img{width:clamp(56px,6vw,84px);height:auto}
+.tool-promo__brand .lab{margin:0}
+.tool-promo .d{font-size:clamp(46px,6.4vw,100px)!important;line-height:.88}
+.tool-promo .d .ln:last-child{color:var(--orange)}
+.tool-promo .lede{margin-top:clamp(18px,2vw,26px);max-width:46ch}
+.tool-promo__cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:clamp(22px,3vw,34px)}
+.tool-promo__cta .btn,.tool-promo__cta .btn span{font-size:clamp(20px,1.8vw,26px)!important;letter-spacing:.04em}.tool-promo__cta .btn{padding:.5em 1.2em .4em!important;min-height:0!important}
+.tool-promo__pic{display:block;position:relative;overflow:hidden;aspect-ratio:4/3;border:1px solid var(--line);background:#060605}
+.tool-promo__pic img{width:100%;height:100%;object-fit:cover;filter:saturate(.9) contrast(1.05);transition:transform .6s var(--ease)}
+.tool-promo__pic:hover img{transform:scale(1.03)}
+.tool-promo__pic:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(to top,rgba(10,10,8,.45),rgba(10,10,8,0) 45%)}
+.tool-promo__meta{padding-top:16px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:6px 28px;color:var(--mute);margin:0}
+.tool-promo__meta span{font:700 10.5px/1.4 var(--wide);letter-spacing:.08em;text-transform:uppercase}
+@media(max-width:560px){.tool-promo__meta{flex-direction:column;gap:6px}}
+:root{--dock:0px!important}
+.cur.on .cur__r,.curx.on .cur__r{transform:scale(1.25)!important}
+.mani__lines .ln:last-child{color:var(--orange)!important}
+.mani .lede{color:var(--cream)!important}
+.news__grid{list-style:none;margin:clamp(24px,4vw,48px) 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.nw a{position:relative;display:block;overflow:hidden;background:var(--ink);color:var(--cream);text-decoration:none;aspect-ratio:4/5}
+.nw--lead{grid-column:1/-1}.nw--lead a{aspect-ratio:4/4.6}
+.nw img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.nw a:hover img,.nw a:focus-visible img{transform:scale(1.06)}
+.nw a:after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(10,10,8,.92) 4%,rgba(10,10,8,.35) 42%,rgba(10,10,8,0) 65%)}
+.nw__tag{position:absolute;z-index:2;top:10px;left:10px;background:var(--orange);color:var(--ink);font:700 11px/1 var(--text);letter-spacing:.1em;text-transform:uppercase;padding:6px 8px 5px}
+.nw__b{position:absolute;z-index:2;left:0;right:0;bottom:0;padding:12px 12px 14px;display:grid;gap:10px}
+.nw__t{font:900 clamp(24px,7vw,34px)/.92 var(--druk)!important;text-transform:uppercase;margin:0}
+.nw--lead .nw__t{font-size:clamp(44px,13vw,84px)!important}
+.nw__go{display:inline-flex;align-items:center;gap:8px;font:700 12px/1 var(--text);letter-spacing:.12em;text-transform:uppercase;color:var(--orange)}
+.nw__go i{font-style:normal;transition:transform .3s var(--ease)}
+.nw a:hover .nw__go i,.nw a:focus-visible .nw__go i{transform:translateX(5px)}
+.nw a:hover .nw__t{color:var(--orange)}
+@media(min-width:900px){.news__grid{grid-template-columns:1.5fr 1fr;grid-template-rows:1fr 1fr;gap:18px}.nw--lead{grid-column:1;grid-row:1/3}.nw a,.nw--lead a{aspect-ratio:auto;height:100%;min-height:300px}.nw--lead a{min-height:620px}.nw__b{padding:20px 20px 22px}.nw__t{font-size:clamp(34px,3.4vw,52px)!important}.nw--lead .nw__t{font-size:clamp(64px,8vw,130px)!important}.nw__tag{top:16px;left:16px}}
+.sfoot{background:var(--ink);color:var(--cream);border-top:2px solid var(--orange);padding:28px var(--pad) calc(28px + env(safe-area-inset-bottom))}
+.sfoot__row{display:flex;flex-wrap:wrap;gap:14px 32px;justify-content:space-between;align-items:center;max-width:1400px;margin:0 auto}
+.sfoot .lab{margin:0;color:var(--mute)}
+.sfoot__links{display:flex;flex-wrap:wrap;gap:10px 28px}
+.sfoot__links a{font:900 20px/1 var(--druk);text-transform:uppercase;letter-spacing:.03em;text-decoration:none;position:relative;padding:6px 0 2px}
+.sfoot__links a:after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--orange);transform:scaleX(0);transform-origin:left;transition:transform .3s var(--ease)}
+.sfoot__links a:hover:after,.sfoot__links a:focus-visible:after{transform:none}
+.doc{padding-top:calc(var(--hd) + 8px)}
+.doc__top{padding-block:clamp(40px,7vw,96px) clamp(24px,4vw,48px)!important}
+.doc__back{text-decoration:none;color:var(--orange)}
+.doc__back:hover{color:var(--cream)}
+.doc__h1{font-size:clamp(64px,13vw,170px)!important;line-height:.88;text-transform:uppercase;margin:18px 0 0}
+.doc__h1 span:last-child{color:var(--orange)}
+.doc__upd{margin:28px 0 0!important;color:var(--mute)}
+.doc__body{padding-top:0!important}
+.doc__wrap{max-width:980px;margin:0 auto;border-top:1px solid var(--line)}
+.doc__sec{display:grid;gap:10px 28px;padding:clamp(26px,4vw,44px) 0;border-bottom:1px solid var(--line)}
+@media(min-width:760px){.doc__sec{grid-template-columns:90px 1fr}}
+.doc__n{color:var(--orange);margin:6px 0 0!important}
+.doc__sec h2{font:900 clamp(30px,3.6vw,46px)/1 var(--druk)!important;text-transform:uppercase;margin:0 0 16px}
+.doc__sec p,.doc__sec li{font-size:1rem;line-height:1.7;color:var(--cream);opacity:.86;max-width:68ch}
+.doc__sec p+p{margin-top:14px}
+.doc__sec ul{list-style:none;margin:14px 0 0;padding:0}
+.doc__sec li{position:relative;padding-left:22px;margin-bottom:10px}
+.doc__sec li:before{content:"";position:absolute;left:0;top:.68em;width:10px;height:2px;background:var(--orange)}
+.doc__sec strong{color:var(--cream);opacity:1;font-weight:700}
+.doc__sec a{color:var(--cream);text-decoration-color:var(--orange);text-underline-offset:3px}
+.doc__sec a:hover{color:var(--orange)}
+.hd__burger,.menu{display:none}
+@media(max-width:899px){
+.hd__burger{display:block;position:relative;width:48px;height:40px;margin-right:-6px;color:var(--cream)}
+.hd__burger i{position:absolute;left:10px;right:10px;height:2px;background:currentColor;transition:transform .4s var(--ease),top .4s var(--ease),background .2s}
+.hd__burger i:nth-child(1){top:14px}.hd__burger i:nth-child(2){top:24px;right:18px}
+.menu-open .hd__burger i{background:var(--orange)}
+.menu-open .hd__burger i:nth-child(1){top:19px;transform:rotate(45deg)}
+.menu-open .hd__burger i:nth-child(2){top:19px;right:10px;transform:rotate(-45deg)}
+.menu{display:flex;flex-direction:column;position:fixed;left:0;right:0;top:var(--hd);bottom:0;z-index:59;background:var(--ink);padding:8px var(--pad) calc(24px + env(safe-area-inset-bottom));overflow-y:auto;visibility:hidden;opacity:0;transform:translateY(-12px);transition:opacity .3s,transform .4s var(--ease),visibility 0s .4s}
+.menu-open .menu{visibility:visible;opacity:1;transform:none;transition:opacity .3s,transform .4s var(--ease)}
+.menu-open{overflow:hidden}.menu-open .dock{display:none}
+.menu ul{list-style:none;margin:0;padding:0}
+.menu li{border-bottom:1px solid var(--line)}
+.menu a{position:relative;overflow:hidden;display:flex;align-items:baseline;gap:18px;padding:18px 0 12px;text-decoration:none;color:var(--cream);font:900 clamp(46px,14vw,76px)/.95 var(--druk);text-transform:uppercase;letter-spacing:.01em}
+.menu a:after{content:"";position:absolute;inset:0;background:var(--orange);transform:translateY(101%);transition:transform .3s var(--ease);z-index:0}
+.menu a>*{position:relative;z-index:1}
+.menu a:active{color:var(--ink)}.menu a:active:after{transform:none}
+.menu a:active .menu__n{color:var(--ink)}
+.menu a[aria-current]{color:var(--orange)}
+.menu__n{font:700 10.5px/1 var(--wide);letter-spacing:.08em;color:var(--mute);min-width:2.2em}
+.menu__go{margin-left:auto;font:900 .5em/1 var(--druk);color:var(--orange)}
+.menu a:active .menu__go{color:var(--ink)}
+.menu li{opacity:0;transform:translateY(14px);transition:opacity .4s,transform .5s var(--ease)}
+.menu-open .menu li{opacity:1;transform:none}
+.menu-open .menu li:nth-child(2){transition-delay:.05s}.menu-open .menu li:nth-child(3){transition-delay:.1s}.menu-open .menu li:nth-child(4){transition-delay:.15s}.menu-open .menu li:nth-child(5){transition-delay:.2s}.menu-open .menu li:nth-child(6){transition-delay:.25s}.menu-open .menu li:nth-child(7){transition-delay:.3s}
+.menu__foot{margin-top:auto;padding-top:28px;color:var(--mute);display:flex;justify-content:space-between;gap:14px}
+.menu__foot a{display:inline;padding:0;font:700 10.5px/1.3 var(--wide);letter-spacing:.08em;color:var(--cream);overflow:visible}.menu__foot a:after{display:none}
+}
+.hd__word{font:900 clamp(26px,3vw,34px)/1 var(--druk);text-transform:uppercase;color:var(--cream);letter-spacing:.01em;display:block}
+.hero__art video{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;opacity:.7;filter:blur(2px) saturate(.9) contrast(1.05);transform:scale(1.04)}
+@font-face { font-family: "Druk Cond"; src: url("assets/fonts/druk-condensed-super.woff2") format("woff2"); font-weight: 900; font-style: normal; font-display: swap; }
+@font-face { font-family: "Druk Cond"; src: url("assets/fonts/druk-condensed-super-italic.woff2") format("woff2"); font-weight: 900; font-style: italic; font-display: swap; }
+@font-face { font-family: "Druk Wide"; src: url("assets/fonts/druk-wide-bold.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Druk Cond Fallback"; src: local("Impact"); font-weight: 900; size-adjust: 56.7%; ascent-override: 131.3%; descent-override: 29.5%; line-gap-override: 8.8%; }
+@font-face { font-family: "Druk Wide Fallback"; src: local("Arial Black"); font-weight: 700; size-adjust: 136.8%; ascent-override: 74.4%; descent-override: 18.9%; line-gap-override: 2.1%; }
+</style>
 
-    /* ── CINEMATIC HERO ── */
-    .hero-cine {
-      position: relative; min-height: 100vh; display: flex; align-items: center;
-      overflow: hidden; background: #060606;
-    }
-    .hero-cine::before {
-      content: ''; position: absolute; inset: 0; z-index: 0;
-      background: url('selecta-tool-studio-hero.jpg') center top / cover no-repeat;
-      transform: scale(1.03) translate3d(var(--hero-pan-x, 0px), var(--hero-pan-y, 0px), 0);
-      transition: transform 0.45s ease-out;
-    }
-    .hero-cine::after {
-      content: '';
-      position: absolute; inset: 0; z-index: 1;
-      background:
-        linear-gradient(90deg, rgba(6,6,6,0.82) 0%, rgba(6,6,6,0.46) 42%, rgba(6,6,6,0.18) 100%),
-        radial-gradient(circle at 75% 22%, rgba(46,204,64,0.13), transparent 28%);
-    }
-    .hero-cine-inner {
-      position: relative; z-index: 2; width: 100%; max-width: 1180px; margin: 0 auto; padding: 0 40px;
-      transform: translate3d(var(--hero-content-x, 0px), var(--hero-content-y, 0px), 0);
-      transition: transform 0.45s ease-out;
-    }
-    .hero-cine-kicker { display: flex; align-items: center; gap: 11px; font-size: 0.74rem; font-weight: 800; letter-spacing: 3px; text-transform: uppercase; color: var(--green); margin-bottom: 22px; }
-    .hero-cine-kicker::before { content: ''; width: 34px; height: 2px; background: var(--green); }
-    .hero-cine-title {
-      font-size: clamp(2.3rem, 5.4vw, 4.4rem); font-weight: 900; letter-spacing: -0.04em; line-height: 0.94;
-      text-transform: uppercase; color: var(--text); margin-bottom: 16px;
-      filter: drop-shadow(0 3px 16px rgba(0,0,0,0.55));
-    }
-    .hero-cine-logo { display: block; height: 64px; width: auto; margin: 0 0 18px -6px; filter: drop-shadow(0 4px 12px rgba(0,0,0,0.5)); }
-    .hero-cine-title .g { color: var(--green); text-shadow: 0 6px 40px rgba(0,0,0,0.5); }
-    .hero-cine-title .metal {
-      background: linear-gradient(115deg, #7a7d80 0%, #e8e8e8 22%, #ffffff 40%, #9a9a9a 55%, #f2f2f2 72%, #6e7174 100%);
-      background-size: 220% auto;
-      -webkit-background-clip: text; background-clip: text;
-      color: transparent; -webkit-text-fill-color: transparent;
-      animation: metallic-shine 5s ease-in-out infinite alternate;
-    }
-    .hero-cine-sub { font-size: clamp(1rem, 1.7vw, 1.25rem); font-weight: 600; color: #f0f0f0; max-width: 520px; line-height: 1.35; margin-bottom: 30px; text-shadow: 0 2px 12px rgba(0,0,0,0.65); }
-    .hero-cine-btns { display: flex; gap: 16px; flex-wrap: wrap; }
-    .hero-cine-orbit {
-      position: absolute; right: clamp(18px, 6vw, 74px); bottom: 10vh; z-index: 2;
-      width: clamp(180px, 26vw, 310px); aspect-ratio: 1; pointer-events: none;
-      opacity: 0.85;
-    }
-    .hero-cine-orbit span,
-    .hero-cine-orbit i {
-      position: absolute; border-radius: 999px; display: block;
-    }
-    .hero-cine-orbit span {
-      width: 18px; height: 18px; top: 12%; left: 52%;
-      background: radial-gradient(circle at 30% 30%, #fff, var(--gold));
-      box-shadow: 0 0 30px rgba(255,193,7,0.35);
-      animation: orbit-dot 10s linear infinite;
-    }
-    .hero-cine-orbit i {
-      width: 10px; height: 10px; right: 4%; bottom: 30%;
-      background: var(--green);
-      box-shadow: 0 0 20px rgba(46,204,64,0.45);
-      animation: orbit-dot-rev 8.5s linear infinite;
-    }
-    .btn-primary {
-      display: inline-flex; align-items: center; gap: 8px; text-decoration: none;
-      background-image: linear-gradient(90deg, #145c1c 0%, #2ecc40 24%, #f1fff4 50%, #2ecc40 76%, #0f4716 100%);
-      background-size: 180% 100%;
-      animation: button-sheen 5.5s ease-in-out infinite alternate;
-      color: #052b0e; font-weight: 800; font-size: 0.78rem; letter-spacing: 0.3px; text-transform: uppercase;
-      padding: 10px 20px; border-radius: 40px; box-shadow: 0 6px 22px rgba(46,204,64,0.30);
-      transition: transform 0.15s, box-shadow 0.15s;
-    }
-    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(46,204,64,0.48); }
-    .btn-ghost {
-      display: inline-flex; align-items: center; gap: 8px; text-decoration: none;
-      background: rgba(255,255,255,0.06); color: var(--text); font-weight: 800; font-size: 0.78rem; letter-spacing: 0.3px; text-transform: uppercase;
-      padding: 10px 20px; border-radius: 40px; border: 1.5px solid rgba(255,255,255,0.26); backdrop-filter: blur(6px);
-      transition: border-color 0.15s, background 0.15s;
-    }
-    .btn-ghost:hover { border-color: var(--green); background: rgba(46,204,64,0.12); }
-    .btn-primary .arrow, .btn-ghost .arrow { transition: transform 0.2s; }
-    .btn-primary:hover .arrow { transform: translateX(4px); }
-    .btn-ghost:hover .arrow { transform: translateY(3px); }
-    @media (max-width: 640px) {
-      .hero-cine { min-height: 100vh; }
-      .hero-cine-inner { padding: 0 22px; }
-      .hero-cine-btns { flex-direction: column; align-items: stretch; }
-      .hero-cine-orbit { width: 160px; right: -18px; bottom: 7vh; opacity: 0.45; }
-      .btn-primary, .btn-ghost { justify-content: center; }
-    }
-
-    /* ── PRODUCT CARD GRID ── */
-    #other-products { scroll-margin-top: 88px; }
-    .prod-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; padding-bottom: 46px; }
-    @media (max-width: 900px) { .prod-grid { grid-template-columns: repeat(2, 1fr); } }
-    @media (max-width: 560px) { .prod-grid { grid-template-columns: 1fr; } }
-    .prod-card {
-      display: flex; flex-direction: column; gap: 10px; min-height: 152px; padding: 22px;
-      border: 1px solid var(--border); border-radius: 14px; background: linear-gradient(180deg, var(--card-2), var(--card));
-      text-decoration: none; color: var(--text); transition: border-color 0.18s, transform 0.18s;
-    }
-    a.prod-card:hover { border-color: var(--green); transform: translateY(-3px); }
-    .prod-card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
-    .prod-card-name { font-size: 1.18rem; font-weight: 800; letter-spacing: -0.01em; display: flex; align-items: center; gap: 10px; }
-    .prod-card-name img, .prod-card-name svg { flex-shrink: 0; object-fit: contain; }
-    .prod-card-desc { font-size: 0.85rem; color: var(--muted); line-height: 1.55; }
-    .prod-card-desc a { color: inherit; text-decoration: underline; }
-    .prod-card.locked { opacity: 0.5; pointer-events: none; }
-
-    /* Section headings match the product and news pages: Inter, sentence
-       case, left-aligned. */
-    .section-label { display: flex; align-items: baseline; gap: 16px; padding: 48px 0 18px; }
-    .section-label h2 { font-size: clamp(1.25rem, 2.2vw, 1.55rem); font-weight: 800; letter-spacing: -0.02em; color: var(--text); }
-
-    @keyframes metallic-shine {
-      to { background-position: 220% center; }
-    }
-    @keyframes button-sheen {
-      from { background-position: 0% 50%; }
-      to { background-position: 100% 50%; }
-    }
-
-    [data-animate] {
-      opacity: 0;
-      transform: translate3d(0, 36px, 0);
-      transition:
-        opacity 0.7s ease,
-        transform 0.85s cubic-bezier(.2,.8,.2,1),
-        filter 0.85s ease;
-      filter: blur(8px);
-    }
-    [data-animate].is-visible {
-      opacity: 1;
-      transform: translate3d(0, 0, 0);
-      filter: blur(0);
-    }
-    [data-animate="hero-word"],
-    [data-animate="hero-char"] {
-      opacity: 0;
-      display: inline-block;
-      filter: none;
-    }
-    [data-animate="hero-word"] {
-      transform: translate3d(0.45em, -0.35em, 0) rotate(7deg) scale(0.92, 0.24);
-      transform-origin: top left;
-      transition:
-        opacity 0.4s ease,
-        transform 0.86s cubic-bezier(.16,1,.3,1);
-    }
-    [data-animate="hero-char"] {
-      transform: translate3d(-0.18em, 0.4em, 0) rotate(18deg);
-      transition:
-        opacity 0.22s ease,
-        transform 0.4s cubic-bezier(.2,.9,.25,1.2);
-    }
-    [data-animate="hero-word"].is-visible,
-    [data-animate="hero-char"].is-visible {
-      opacity: 1;
-      transform: translate3d(0, 0, 0) rotate(0) scale(1);
-    }
-    .reveal-clip {
-      clip-path: ellipse(26% 0% at 100% 100%);
-      transition: clip-path 1.3s cubic-bezier(.2,.8,.2,1);
-    }
-    .reveal-clip.is-visible {
-      clip-path: ellipse(150% 130% at 100% 100%);
-    }
-    .hero-cine-logo,
-    .hero-cine-btns,
-    .hero-cine-orbit {
-      opacity: 0;
-      transform: translate3d(0, 22px, 0) scale(0.97);
-      transition: opacity 0.6s ease, transform 0.8s cubic-bezier(.2,.8,.2,1);
-    }
-    .hero-cine-logo.is-visible,
-    .hero-cine-btns.is-visible,
-    .hero-cine-orbit.is-visible {
-      opacity: 1;
-      transform: translate3d(0, 0, 0) scale(1);
-    }
-    @keyframes intro-float {
-      50% { transform: translateY(-6px) scale(1.02); }
-    }
-    @keyframes orbit-dot {
-      0%   { transform: rotate(0deg) translateX(74px) rotate(0deg); }
-      100% { transform: rotate(360deg) translateX(74px) rotate(-360deg); }
-    }
-    @keyframes orbit-dot-rev {
-      0%   { transform: rotate(0deg) translateX(-54px) rotate(0deg); }
-      100% { transform: rotate(-360deg) translateX(-54px) rotate(360deg); }
-    }
-
-    /* ── PRODUCT LIST ── */
-    .prod-row { display: grid; grid-template-columns: 2fr 3fr 90px; align-items: center; gap: 24px; padding: 26px 0; border-top: 1px solid var(--border); text-decoration: none; color: var(--text); }
-    .prod-row:last-child { border-bottom: 1px solid var(--border); }
-    .prod-name { font-size: 1.3rem; font-weight: 800; letter-spacing: -0.01em; }
-    .prod-name-icon { display: flex; align-items: center; gap: 10px; }
-    .prod-name-icon svg, .prod-name-icon img { flex-shrink: 0; object-fit: contain; }
-    .prod-desc { font-size: 0.88rem; color: var(--muted); line-height: 1.55; }
-    .prod-desc a { color: inherit; text-decoration: underline; }
-    .prod-status { font-size: 0.72rem; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; white-space: nowrap; text-align: right; }
-    .prod-status.live { color: var(--green); }
-    .prod-status.soon { color: var(--gold); }
-    .prod-status.dim { color: var(--muted); }
-    a.prod-row:hover .prod-name { color: var(--green); }
-    .prod-row.locked { opacity: 0.55; pointer-events: none; }
-    .product-group-label {
-      padding: 24px 0 9px; border-bottom: 1px solid var(--border);
-      font-size: 0.66rem; font-weight: 800; letter-spacing: 2.2px;
-      text-transform: uppercase; color: var(--muted);
-    }
-    @media (max-width: 760px) {
-      .prod-row { grid-template-columns: 1fr; grid-template-areas: "name" "d" "s"; row-gap: 6px; }
-      .prod-name { grid-area: name; }
-      .prod-desc { grid-area: d; }
-      .prod-status { grid-area: s; text-align: left; }
-    }
-
-    /* ── LATEST NEWS ──
-       A full-width slider in the shape of a streaming-site hero: one story per
-       slide, the photo filling the frame, a heavy uppercase headline and a
-       pill button bottom-left, dots centred underneath. It moves on its own
-       every 5 seconds; people can swipe/drag it or tap a dot. The headline
-       uses the product display type (Inter 900, uppercase) because the slide
-       is a banner, not a story page. */
-    #news { scroll-margin-top: 88px; }
-    .news-head { padding: 52px 0 18px; }
-    .news-head h2 { font-size: clamp(1.25rem, 2.2vw, 1.55rem); font-weight: 800; letter-spacing: -0.02em; color: var(--text); }
-
-    .news-slider {
-      position: relative; overflow: hidden;
-      height: clamp(420px, 46vw, 540px);
-      border-radius: 20px; border: 1px solid rgba(255,255,255,0.07);
-      background: #0b0b0b;
-      /* Vertical swipes still scroll the page; horizontal ones move slides. */
-      touch-action: pan-y;
-      user-select: none; -webkit-user-select: none;
-    }
-    .news-track {
-      display: flex; height: 100%;
-      transform: translate3d(calc(var(--ns-index, 0) * -100% + var(--ns-drag, 0px)), 0, 0);
-      transition: transform 0.7s cubic-bezier(.22,1,.36,1);
-      will-change: transform;
-    }
-    .news-slider.is-dragging .news-track { transition: none; }
-    .news-slider.is-dragging { cursor: grabbing; }
-
-    .news-slide {
-      position: relative; flex: 0 0 100%; height: 100%; overflow: hidden;
-      display: flex; align-items: flex-end;
-      text-decoration: none; color: var(--text);
-      -webkit-user-drag: none;
-    }
-    .news-bg {
-      position: absolute; inset: 0; width: 100%; height: 100%;
-      object-fit: cover; object-position: var(--ns-pos, center);
-      transform: scale(1.06); transition: transform 6s ease-out;
-      -webkit-user-drag: none; pointer-events: none;
-    }
-    .news-slide.is-active .news-bg { transform: scale(1); }
-    /* Pictures that aren't landscape photos (a portrait, artwork with its own
-       lettering) sit on the right half and fade into black, so the headline
-       never lands on a face or on the artwork's text. */
-    .news-slide.is-right .news-bg {
-      left: auto; right: 0; width: 66%;
-      -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 34%);
-              mask-image: linear-gradient(90deg, transparent 0%, #000 34%);
-    }
-    /* Artwork with its own lettering: shown whole on the right, and the copy
-       column narrows so the two never overlap. */
-    .news-slide.is-art .news-bg {
-      width: 54%; object-fit: contain; object-position: right center;
-      -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 16%);
-              mask-image: linear-gradient(90deg, transparent 0%, #000 16%);
-    }
-    .news-slide.is-art .news-copy { max-width: min(620px, 46%); }
-    .news-shade {
-      position: absolute; inset: 0; pointer-events: none;
-      background:
-        linear-gradient(90deg, rgba(0,0,0,0.82) 0%, rgba(0,0,0,0.5) 38%, rgba(0,0,0,0) 70%),
-        linear-gradient(0deg, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0) 40%);
-    }
-    .news-copy {
-      position: relative; z-index: 1;
-      max-width: 620px; padding: 0 clamp(26px, 4vw, 46px) clamp(58px, 6vw, 72px);
-    }
-    .news-title {
-      font-size: clamp(2rem, 4.6vw, 3.9rem); font-weight: 900; letter-spacing: -0.04em; line-height: 0.94;
-      text-transform: uppercase; color: var(--text);
-      filter: drop-shadow(0 3px 16px rgba(0,0,0,0.5));
-      overflow-wrap: break-word;
-    }
-    .news-excerpt {
-      max-width: 470px; margin-top: 14px;
-      font-size: clamp(0.95rem, 1.4vw, 1.1rem); font-weight: 600; line-height: 1.4; color: #ececec;
-      text-shadow: 0 2px 12px rgba(0,0,0,0.6);
-    }
-    .news-cta {
-      display: inline-flex; align-items: center; gap: 8px; margin-top: 24px;
-      padding: 12px 24px; border-radius: 999px;
-      background: var(--text); color: #0a0a0a;
-      font-size: 0.82rem; font-weight: 800; letter-spacing: 0.2px;
-      transition: background 0.18s ease, color 0.18s ease;
-    }
-    .news-cta .arrow { transition: transform 0.2s ease; }
-    .news-slide:hover .news-cta { background: var(--green); color: #052b0e; }
-    .news-slide:hover .news-cta .arrow { transform: translateX(4px); }
-    .news-slide:focus-visible { outline: none; }
-    .news-slide:focus-visible .news-cta { outline: 2px solid var(--green); outline-offset: 3px; }
-
-    .news-dots {
-      position: absolute; left: 0; right: 0; bottom: 14px; z-index: 2;
-      display: flex; justify-content: center; gap: 2px;
-    }
-    /* The visible dot is 11px; the button around it is 28px so it is easy to
-       hit with a thumb. */
-    .news-dot {
-      display: grid; place-items: center; width: 28px; height: 28px;
-      padding: 0; border: 0; background: none; cursor: pointer;
-    }
-    .news-dot::before {
-      content: ''; width: 11px; height: 11px; border-radius: 999px;
-      border: 1.5px solid rgba(255,255,255,0.85); background: transparent;
-      transition: background 0.2s ease, transform 0.2s ease;
-    }
-    .news-dot:hover::before { transform: scale(1.15); }
-    .news-dot[aria-current="true"]::before { background: #fff; }
-    .news-dot:focus-visible { outline: 2px solid var(--green); outline-offset: -2px; border-radius: 999px; }
-
-    @media (max-width: 640px) {
-      .news-head { padding: 40px 0 22px; }
-      /* Phones get a tall card: the picture fills the top, the copy sits on a
-         dark fade at the bottom, and the dots sit under the button. */
-      .news-slider { height: clamp(470px, 132vw, 600px); border-radius: 18px; }
-      .news-slide .news-bg { object-position: var(--ns-pos-m, var(--ns-pos, center)); }
-      .news-slide.is-right .news-bg {
-        width: 100%; height: 64%; bottom: auto;
-        -webkit-mask-image: linear-gradient(180deg, #000 62%, transparent 100%);
-                mask-image: linear-gradient(180deg, #000 62%, transparent 100%);
-      }
-      /* Artwork with its own lettering is shown whole rather than cropped. */
-      /* Size the frame to the artwork itself so the fade runs off its real
-         bottom edge instead of leaving a hard line. */
-      .news-slide.is-art .news-bg { height: auto; aspect-ratio: 3 / 2; object-fit: cover; }
-      .news-slide.is-art .news-copy { max-width: none; }
-      .news-shade { background: linear-gradient(180deg, rgba(0,0,0,0) 30%, rgba(0,0,0,0.62) 56%, rgba(0,0,0,0.92) 100%); }
-      .news-copy { padding: 0 22px 54px; }
-      .news-title { font-size: clamp(1.9rem, 9.4vw, 2.6rem); }
-      .news-excerpt { font-size: 0.92rem; margin-top: 10px; }
-      .news-cta { margin-top: 18px; padding: 11px 22px; }
-      .news-dots { bottom: 10px; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .news-track, .news-bg { transition: none; }
-      .news-bg, .news-slide.is-active .news-bg { transform: none; }
-    }
-
-    /* ── ABOUT / COMMUNITY BAND ── */
-    .band { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
-    @media (max-width: 760px) { .band { grid-template-columns: 1fr; } }
-    .band-about { padding: 18px 28px 18px 0; }
-    .band-about .kicker { font-size: 0.65rem; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
-    .band-about h3 { font-size: 0.95rem; font-weight: 800; letter-spacing: -0.01em; line-height: 1.2; margin-bottom: 5px; color: var(--text); }
-    .band-about h3 .g { color: var(--green); }
-    .band-about p { font-size: 0.78rem; color: var(--muted); line-height: 1.5; max-width: 420px; }
-    .band-about strong { color: var(--text); font-weight: 700; }
-
-    .band-comm { padding: 18px 0 18px 28px; border-left: 1px solid var(--border); display: flex; flex-direction: column; justify-content: center; text-decoration: none; }
-    @media (max-width: 760px) { .band-comm { border-left: none; border-top: 1px solid var(--border); padding: 18px 0; } }
-    .band-comm .comm-top { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
-    .band-comm .wa-icon { width: 16px; height: 16px; object-fit: contain; }
-    .band-comm .kicker { font-size: 0.65rem; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); }
-    .band-comm h3 { font-size: 0.95rem; font-weight: 800; letter-spacing: -0.01em; margin-bottom: 4px; color: var(--text); }
-    .band-comm p { font-size: 0.78rem; color: var(--muted); line-height: 1.5; max-width: 380px; margin-bottom: 8px; }
-    .band-comm .go { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; font-size: 0.78rem; letter-spacing: 0.3px; text-transform: uppercase; color: var(--wa); }
-    .band-comm .go .arrow { transition: transform 0.2s; }
-    .band-comm:hover .go .arrow { transform: translateX(4px); }
-    .band-comm:hover h3 { color: var(--wa); }
-
-    /* ── CONTACT ── */
-    .contact { padding: 56px 0; border-top: 1px solid var(--border); }
-    .contact-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 30px; flex-wrap: wrap; gap: 10px; }
-    .contact-head h3 { font-size: 1.8rem; font-weight: 900; letter-spacing: -0.02em; color: var(--text); }
-    .contact-head span { font-size: 0.78rem; color: var(--muted); }
-    .contact-form { display: flex; flex-direction: column; gap: 26px; max-width: 640px; }
-    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; }
-    @media (max-width: 540px) { .form-row { grid-template-columns: 1fr; } }
-    .form-group { display: flex; flex-direction: column; gap: 8px; }
-    .form-label { font-size: 0.68rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); }
-    .form-input { background: transparent; border: none; border-bottom: 1.5px solid var(--border); padding: 8px 0; font-family: 'Inter', sans-serif; font-size: 0.98rem; color: var(--text); outline: none; width: 100%; transition: border-color 0.18s; }
-    .form-input::placeholder { color: var(--muted); }
-    .form-input:focus { border-color: var(--green); }
-    .form-textarea { min-height: 70px; resize: vertical; }
-    .form-submit {
-      align-self: flex-start; margin-top: 6px; font-family: 'Inter', sans-serif;
-      font-size: 0.78rem; font-weight: 800; letter-spacing: 0.5px; text-transform: uppercase;
-      color: #052b0e;
-      background-image: linear-gradient(90deg, #145c1c 0%, #2ecc40 24%, #f1fff4 50%, #2ecc40 76%, #0f4716 100%);
-      background-size: 180% 100%;
-      animation: button-sheen 5.5s ease-in-out infinite alternate;
-      border: none; border-radius: 999px; padding: 11px 24px; cursor: pointer;
-      box-shadow: 0 6px 22px rgba(46,204,64,0.30);
-      transition: opacity 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
-    }
-    .form-submit:hover { opacity: 0.92; transform: translateY(-1px); box-shadow: 0 10px 28px rgba(46,204,64,0.42); }
-
-    /* ── FOOTER ── */
-    footer { border-top: 1px solid var(--border); padding: 22px 0 40px; }
-    .foot-row { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
-    .foot-copy { font-size: 0.75rem; color: var(--muted); }
-    .foot-links { display: flex; gap: 22px; flex-wrap: wrap; }
-    .foot-link { font-size: 0.75rem; color: var(--muted); text-decoration: none; }
-    .foot-link:hover { color: var(--text); }
-    .foot-social { display: flex; gap: 14px; }
-    .foot-social a { color: var(--muted); }
-    .foot-social a:hover { color: var(--text); }
-    .foot-social svg { width: 15px; height: 15px; fill: currentColor; }
-  </style>
-  <script src="version.js"></script>
-  <script src="price.js"></script>
+<link href="assets/css/theme.css?v=20261224" rel="stylesheet" type="text/css" media="all">
+<link rel="stylesheet" href="assets/css/vc-nudge-buttons.css"><style>.tool-promo__missed{margin:0 0 12px}</style>
+<script src="assets/js/no-transitions.js"></script><style>
+.soc{padding:clamp(28px,4vw,48px) 0 clamp(36px,5vw,64px);border-top:1px solid var(--line)}
+.soc__row{display:grid;gap:18px;align-items:center;padding-inline:var(--pad)}
+@media(min-width:800px){.soc__row{grid-template-columns:auto 1fr;gap:32px}}
+.soc__t{margin:0}
+.soc__links{display:flex;flex-wrap:wrap;gap:6px}
+.soc__a{display:inline-flex;align-items:center;justify-content:center;width:52px;height:52px;border:0;color:var(--cream);text-decoration:none;font:800 clamp(14px,1.2vw,17px)/1 "VC Nudge",var(--druk),sans-serif;letter-spacing:.06em;text-transform:uppercase;transition:background .15s,color .15s}
+.soc__a svg{width:22px;height:22px;fill:currentColor;flex:none}
+.soc__a:hover,.soc__a:focus-visible{color:var(--orange)}
+@media(max-width:799px){.soc__links{gap:0}.soc__a{justify-content:flex-start;width:auto;min-width:44px;height:44px}}
+</style>
+<style>
+/* "More" sheet on the home hero: a card, not the site menu */
+.more{position:fixed;inset:0;z-index:200;display:grid;align-items:end;visibility:hidden;opacity:0;transition:opacity .25s,visibility 0s .25s}
+.more.is-open{visibility:visible;opacity:1;transition:opacity .25s}
+.more__bd{position:absolute;inset:0;background:rgba(5,5,4,.72)}
+.more__card{position:relative;background:var(--cream);color:var(--ink);padding:20px var(--pad) calc(22px + env(safe-area-inset-bottom));max-height:88vh;overflow-y:auto;transform:translateY(24px);transition:transform .35s var(--ease)}
+.more.is-open .more__card{transform:none}
+.more__top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:6px}
+.more__h{margin:0;font:900 clamp(24px,6vw,34px)/1 var(--druk);text-transform:uppercase}
+.more__x{font:400 34px/1 var(--text);color:var(--ink);padding:4px 10px}
+.more__list{list-style:none;margin:0;padding:0}
+.more__list li{border-top:1px solid rgba(10,10,8,.25)}
+.more__row{display:grid;grid-template-columns:1fr auto;gap:4px 14px;align-items:baseline;padding:14px 0;color:inherit;text-decoration:none}
+.more__n{font:800 clamp(24px,6vw,32px)/1 "VC Nudge",var(--druk),sans-serif;text-transform:uppercase}
+.more__s{font:800 12px/1 "VC Nudge",var(--druk),sans-serif;letter-spacing:.1em;text-transform:uppercase;color:rgba(10,10,8,.55);white-space:nowrap}
+.more__s{grid-column:2;grid-row:1}
+.more__s--on{color:#ff6d00}
+.more__d{grid-column:1/-1;font-size:15px;line-height:1.4;max-width:46ch;color:rgba(10,10,8,.75)}
+a.more__row:hover .more__n{color:#ff6d00}
+.more__jump{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:baseline;margin:6px 0 0;padding-top:14px;border-top:1px solid rgba(10,10,8,.25);font:700 11px/1 var(--wide);letter-spacing:.08em;text-transform:uppercase}
+.more__jump span{color:rgba(10,10,8,.55)}
+.more__jump a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--ink)}
+@media(min-width:800px){.more{align-items:center;justify-items:center}.more__card{width:min(640px,92vw);max-height:84vh;padding:26px 30px 24px}}
+</style>
+<style>
+.news__grid>.nw:nth-child(4){grid-column:1/-1}
+.news__grid>.nw:nth-child(4) a{aspect-ratio:4/3}
+@media(min-width:900px){
+.news__grid{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:auto auto}
+.news__grid>.nw--lead{grid-column:1/-1;grid-row:auto}
+.news__grid>.nw--lead a{aspect-ratio:16/7;height:auto;min-height:0}
+.news__grid>.nw:nth-child(4){grid-column:auto}
+.news__grid>.nw:not(.nw--lead) a{aspect-ratio:4/5;height:100%;min-height:0}
+.news__grid>.nw:not(.nw--lead) .nw__t{font-size:clamp(34px,3.4vw,52px)!important}
+}
+</style>
+<style>html body .hero h1 .a{font-size:calc(var(--u) * .32)}html body .hero h1 .b,html body .hero h1 .c{font-size:calc(var(--u) * 1.08)}</style>
 </head>
-<body>
+<body class="t-index">
+<a class="skip" href="#main">Skip to the content</a>
+<div class="ttl"><i></i><i></i><p>Selecta Hub</p><p>presents</p><p>Tools for the people behind the decks</p><p>Press play</p><button type="button">Skip the titles</button></div>
+<!-- BEGIN sections: header-group -->
+<div id="shopify-section-sections--31710940987732__header" class="shopify-section shopify-section-group-header-group"><header class="hd">
+  <a class="hd__logo" href="index.html" data-slate="Selecta Hub" aria-label="Selecta Hub, home"><span class="hd__word">Selecta Hub</span>
+</a>
+  <p class="hd__tc" aria-hidden="true"><b>●</b> REC <span data-tc="">00:00:00:00</span></p>
+  <button class="hd__burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
+  <!-- HIDDEN FOR NOW (Objects/Doctrine/Initiation/Questions/Offering) -->
 
-  <a class="skip-link" href="#main-content">Skip to content</a>
+</header>
+<div class="menu" id="menu"><nav aria-label="Menu"><ul><li><a href="index.html" aria-current="page"><span class="menu__n">01</span><span>Home</span><span class="menu__go" aria-hidden="true">&rarr;</span></a></li><li><a href="selectatool.html"><span class="menu__n">02</span><span>Selecta Tool</span><img class="menu__logo" src="assets/img/selecta-tool-logo-sm.png" alt="" style="width:.84em;height:.84em;object-fit:contain;align-self:baseline;margin:0 0 -.07em -6px"><span class="menu__go" aria-hidden="true">&rarr;</span></a></li><li><a href="pool.html"><span class="menu__n">03</span><span>Selecta Pool</span><span class="menu__go" aria-hidden="true">&rarr;</span></a></li><li><a href="selecta-fx.html"><span class="menu__n">04</span><span>SelectaFX</span><span class="menu__go" aria-hidden="true">&rarr;</span></a></li><li><a href="#news"><span class="menu__n">05</span><span>News</span><span class="menu__go" aria-hidden="true">&rarr;</span></a></li><li><a href="monthly-picks.html"><span class="menu__n">06</span><span>Monthly Picks</span><span class="menu__go" aria-hidden="true">&rarr;</span></a></li><li><a href="other-apps.html"><span class="menu__n">07</span><span>Other Tools</span><span class="menu__go" aria-hidden="true">&rarr;</span></a></li></ul></nav><p class="menu__foot"><span class="lab" style="margin:0;color:inherit">Selecta Hub</span><a href="mailto:info@selectahub.com">info@selectahub.com</a></p></div><div class="more" id="more-menu" role="dialog" aria-modal="true" aria-label="More from Selecta Hub">
+  <div class="more__bd" data-more-close></div>
+  <div class="more__card">
+    <div class="more__top"><p class="more__h">More from Selecta Hub</p><button class="more__x" type="button" aria-label="Close" data-more-close>&times;</button></div>
+    <ul class="more__list">
+      <li><a class="more__row" href="monthly-picks.html"><span class="more__n">Our Monthly Picks</span><span class="more__d">Our top 10 tracks, new at the end of every month.</span><span class="more__s more__s--on">December</span></a></li>
+      <li class="is-soon"><div class="more__row"><span class="more__n">Selecta Radio</span><span class="more__d">Live DJ sets, genre streams and exclusive mixes from the Selecta Hub community, on demand.</span><span class="more__s">Coming soon</span></div></li>
+      <li class="is-soon"><div class="more__row"><span class="more__n">Selecta Bookings</span><span class="more__d">Browse DJ profiles, check availability and request a booking. DJs can get listed now at info@selectahub.com.</span><span class="more__s">Coming soon</span></div></li>
+      <li class="is-soon"><div class="more__row"><span class="more__n">Our Spotify</span><span class="more__d">Our playlists, in one place on Spotify.</span><span class="more__s">Coming soon</span></div></li>
+    </ul>
+    <p class="more__jump"><span>Jump to</span><a href="selectatool.html">Selecta Tool</a><a href="pool.html">Selecta Pool</a><a href="selecta-fx.html">SelectaFX</a></p>
+  </div>
+</div>
 
-  <div class="intro-screen" id="introScreen" aria-hidden="true">
-    <div class="intro-mark">
-      <img src="logo-mark-96.png" alt="" width="70" height="70"/>
+</div>
+<!-- END sections: header-group -->
+<main id="main">
+<div id="shopify-section-template--31710940823892__hero" class="shopify-section"><section class="hero">
+  <div class="hero__art"><video autoplay muted loop playsinline preload="auto" aria-hidden="true"></video><script src="assets/js/hero-rand.js"></script></div>
+  <div class="hero__shade"></div>
+    <div class="hero__body">
+    <h1><span class="a">Welcome to the </span><span class="b">Selecta </span><span class="c">Hub</span></h1>
+    <div class="hero__row">
+      <p class="lede">Tools, music and sound FX for working DJs. Home of Selecta Tool, the app that fixes your Serato library.</p>
+      <p class="hero__cta"><a class="btn btn--tool" href="selectatool.html" data-slate="Selecta Tool"><span><img src="assets/img/selecta-tool-logo-sm.png" alt="" width="40" height="40" decoding="sync" loading="eager">Selecta Tool</span></a><a class="btn btn--line" href="pool.html" data-slate="Selecta Pool"><span>Selecta Pool</span></a><a class="btn btn--line" href="selecta-fx.html" data-slate="SelectaFX"><span>SelectaFX</span></a><a class="btn btn--line" href="#news" data-slate="News"><span>News</span></a><a class="btn btn--line" href="#" data-slate="More"><span>More</span></a></p>
+    </div>
+    <p class="hero__meta lab"><span>Built for working DJs.</span></p>
+  </div>
+</section>
+
+</div><div id="shopify-section-template--31710940823892__ticker" class="shopify-section"><div class="tick"><div class="tick__t"><div class="tick__g"><span>Selecta Tool</span><span>Music Pool</span><span>Sound FX</span><span>News</span><span>Other Tools</span><span>Free Resources</span></div><div class="tick__g" aria-hidden="true"><span>Selecta Tool</span><span>Music Pool</span><span>Sound FX</span><span>News</span><span>Other Tools</span><span>Free Resources</span></div></div></div>
+
+</div><div id="shopify-section-template--31710940823892__manifesto" class="shopify-section"><section class="s s-dark mani">
+  <div class="wrap mani__grid">
+    <div class="head head--flat"><h2 class="d" data-lines=""><span class="ln" style="--i:0"><span>About</span></span><span class="ln" style="--i:1"><span>Selecta</span></span><span class="ln" style="--i:2"><span>Hub</span></span></h2></div>
+    <div class="stack stack--l">
+      <p class="mani__lines" data-lines=""><span class="ln" style="--i:0"><span>Built by working DJs.</span></span><span class="ln" style="--i:1"><span>Dig less. Play more.</span></span></p>
+      <p class="lede" data-r="">Selecta Hub was started by a crew of Caribbean DJs who were tired of scouring the internet for everything they needed to make their sets unique. So we put it all in one place, tested by the people behind the decks, so you can spend less time searching and more time playing.</p>
     </div>
   </div>
+</section>
 
-  <div class="bg-photo"></div>
-
-  <header>
-    <div class="wrap">
-      <div class="head-row">
-        <a href="/" class="brand">
-          <img src="logo-mark-96.png" alt="Selecta Hub logo" width="34" height="34"/>
-          <span class="brand-word">SELECTA HUB</span>
-        </a>
-        <nav>
-          <a href="selectatool.html" class="nav-link">Selecta Tool</a>
-          <a href="selectacrates.html" class="nav-link" id="navCrates">Crates</a>
-          <a href="selectasoundfx.html" class="nav-link" id="navSfx">Sound FX</a>
-          <a href="mailto:info@selectahub.com" class="nav-link">Contact</a>
-        </nav>
-        <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu"><span></span><span></span><span></span></button>
-      </div>
-    </div>
-    <div class="head-rule"></div>
-  </header>
-
-  <div class="mobile-menu" id="mobileMenu">
-    <a href="index.html" class="mobile-link">Home</a>
-    <a href="selectatool.html" class="mobile-link">Selecta Tool</a>
-    <a href="selectacrates.html" class="mobile-link" id="mobileCrates">Crates</a>
-    <a href="selectasoundfx.html" class="mobile-link" id="mobileSfx">Sound FX</a>
-    <a href="mailto:info@selectahub.com" class="mobile-link">Contact</a>
-    <div class="mobile-socials">
-      <a href="https://www.instagram.com/selecta.hub/" target="_blank" rel="noopener noreferrer" class="mobile-social-btn" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg></a>
-      <a href="https://x.com/selectahub" target="_blank" rel="noopener noreferrer" class="mobile-social-btn" aria-label="X"><svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.747l7.73-8.835L1.254 2.25H8.08l4.253 5.622zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
-      <a href="https://www.tiktok.com/@selecta.hub" target="_blank" rel="noopener noreferrer" class="mobile-social-btn" aria-label="TikTok"><svg viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.27 6.27 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.18 8.18 0 004.79 1.52V6.78a4.85 4.85 0 01-1.02-.09z"/></svg></a>
-      <a href="https://chat.whatsapp.com/BCyfZkn0THvGNXu088QtlU?mode=gi_t" target="_blank" rel="noopener noreferrer" class="mobile-social-btn" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></a>
-    </div>
-  </div>
-
-  <main id="main-content" tabindex="-1">
-  <section class="hero-cine reveal-clip" id="heroCine">
-    <div class="hero-cine-inner">
-      <img src="st2logo-144.png" alt="Selecta Tool logo" class="hero-cine-logo" data-hero-fade width="64" height="64"/>
-      <h1 class="hero-cine-title" id="heroTitle"><span class="metal" data-animate="hero-word">Selecta</span> <span class="g" data-animate="hero-word">Tool</span></h1>
-      <p class="hero-cine-sub" id="heroSub">The complete library toolkit for DJs.</p>
-      <div class="hero-cine-btns" data-hero-fade>
-        <a href="selectatool.html" class="btn-primary">Download Selecta Tool <span class="arrow">→</span></a>
-        <a href="#other-products" class="btn-ghost">Browse other products <span class="arrow">↓</span></a>
-      </div>
-      <p class="hero-countdown" data-hero-fade>
-        Intro pricing ends soon<span class="hero-ellipsis" aria-hidden="true"><i>.</i><i>.</i><i>.</i></span>
-      </p>
-    </div>
-    <div class="hero-cine-orbit" data-hero-fade aria-hidden="true"><span></span><i></i></div>
-  </section>
-
+</div><div id="shopify-section-template--31710940823892__news" class="shopify-section"><section class="s s-cream news" id="news">
   <div class="wrap">
-
-
-    <!-- ══ LATEST NEWS ══════════════════════════════════════════════════════
-         A slider, newest story first. Keep it to three or four slides: add a
-         new <a class="news-slide"> at the top and drop the oldest. Every slide
-         needs a matching article page (news-*.html) and a real photo in
-         .news-bg — the photo fills the frame, so a bare logo won't work here.
-         The dots are built by the script, so adding a slide is just markup.
-
-         Per-slide framing:
-           style="--ns-pos: …"    object-position for the photo (desktop)
-           style="--ns-pos-m: …"  the same for phones, where the frame is tall
-           class="is-right"       for a portrait or artwork with its own text:
-                                  the picture sits on the right and fades out,
-                                  so the headline never covers it
-           class="is-art"         with is-right, for artwork whose lettering
-                                  must stay whole: it's fitted, not cropped,
-                                  and the headline column narrows to clear it
-
-         Slide one is the standing "Selecta Tool is out" slot. Its version
-         number is read from APP_VERSION in version.js, so bumping the release
-         there updates this slide, the article page, and the tool page in one
-         edit — do not hard-code a number into it. The headline feature of the
-         release goes in its .news-excerpt line; swap that when the next
-         version ships.
-    ══════════════════════════════════════════════════════════════════════ -->
-    <div class="news-head" id="news" data-animate>
-      <h2>Featured</h2>
-    </div>
-    <section class="news-slider" id="newsSlider" aria-roledescription="carousel" aria-label="Featured news" data-animate>
-      <div class="news-track" id="newsTrack" aria-live="off">
-
-        <a href="news-selecta-tool.html" class="news-slide" draggable="false" style="--ns-pos: center 34%; --ns-pos-m: 60% center;">
-          <img class="news-bg" src="selecta-tool-studio-hero.jpg" alt="" width="1448" height="1086" decoding="async" draggable="false"/>
-          <span class="news-shade"></span>
-          <div class="news-copy">
-            <h3 class="news-title">Selecta Tool <span data-app-version>2.2</span> Is Out</h3>
-            <p class="news-excerpt">Mac and Windows, with Serato 5 support on both. Adds the Gig Desk on Pro and Pro Plus.</p>
-            <span class="news-cta">Read more <span class="arrow">→</span></span>
-          </div>
-        </a>
-
-        <a href="news-serato-5-released.html" class="news-slide is-right is-art" draggable="false">
-          <img class="news-bg" src="serato-lucid-beatgrids.jpg" alt="Introducing Lucid Beatgrids in Serato DJ Pro 5.0" width="744" height="500" loading="lazy" decoding="async" draggable="false"/>
-          <span class="news-shade"></span>
-          <div class="news-copy">
-            <h3 class="news-title">Serato DJ Pro 5.0 Is Released</h3>
-            <p class="news-excerpt">Out now on macOS, Windows and iOS, with Lucid Beatgrids. Selecta Tool is compatible.</p>
-            <span class="news-cta">Read more <span class="arrow">→</span></span>
-          </div>
-        </a>
-
-        <a href="news-popcaan-us-visa.html" class="news-slide is-right" draggable="false" style="--ns-pos: center 30%; --ns-pos-m: center 22%;">
-          <img class="news-bg" src="popcaan.jpg" alt="Popcaan on stage in a black cap" width="1200" height="900" loading="lazy" decoding="async" draggable="false"/>
-          <span class="news-shade"></span>
-          <div class="news-copy">
-            <h3 class="news-title">Popcaan Finally Has His US Visa</h3>
-            <span class="news-cta">Read more <span class="arrow">→</span></span>
-          </div>
-        </a>
-
-      </div>
-      <div class="news-dots" id="newsDots" role="group" aria-label="Choose a story"></div>
-    </section>
-
-    <!-- SECONDARY PRODUCTS -->
-    <div class="section-label" id="other-products" data-animate>
-      <h2>More from Selecta Hub</h2>
-    </div>
-    <div>
-      <div class="product-group-label" data-animate>Available now</div>
-      <a href="selectasoundfx.html" class="prod-row" id="sfxCard" data-animate>
-        <span class="prod-name">Selecta Sound FX</span>
-        <span class="prod-desc">Premium DJ sound effects: drops, sirens, stabs and more for any genre.</span>
-        <span class="prod-status live" id="sfxBadge">Live</span>
-      </a>
-      <a href="https://juggernautmusic.gumroad.com/l/folderfix" target="_blank" rel="noopener noreferrer" class="prod-row" data-animate>
-        <span class="prod-name prod-name-icon"><img src="folderfix-icon-transparent-96.png" alt="FolderFix" width="30" height="30" loading="lazy" decoding="async"/> FolderFix</span>
-        <span class="prod-desc">Fix Folders on your Mac for free. Windows soon.</span>
-        <span class="prod-status live">Free</span>
-      </a>
-      <div class="product-group-label" data-animate>Coming next</div>
-      <a href="selectacrates.html" class="prod-row" id="cratesCard" data-animate>
-        <span class="prod-name">Selecta Crates</span>
-        <span class="prod-desc">Premium DJ library packs: years of curated music, organized and ready to drop.</span>
-        <span class="prod-status soon" id="cratesBadge">Soon</span>
-      </a>
-      <div class="prod-row locked" data-animate>
-        <span class="prod-name">TagFix</span>
-        <span class="prod-desc">Fix all your tags: metadata cleanup made simple, across your whole library.</span>
-        <span class="prod-status soon">Soon</span>
-      </div>
-      <a class="prod-row" href="mailto:info@selectahub.com?subject=Selecta%20Bookings%20DJ%20Listing" data-animate>
-        <span class="prod-name">Selecta Bookings</span>
-        <span class="prod-desc">DJ booking management is coming soon. DJs can contact us now to be considered for the launch directory.</span>
-        <span class="prod-status live">Get listed</span>
-      </a>
-    </div>
-
-    <!--
-      SELECTA SOUNDCLOUD — full section, parked until we have a real profile URL.
-      The simple "Soon" row above is what ships in the meantime. To go live:
-      drop this block back in below the product list, swap the placeholder href
-      for the real soundcloud.com URL, and delete the "Soon" row. Styles for it
-      are still in the stylesheet under "── SOUNDCLOUD ──".
-
-        <div class="section-label" id="soundcloud-section" data-animate>
-      <h2>Selecta SoundCloud</h2>
-    </div>
-    <a href="https://soundcloud.com/selectahub" target="_blank" rel="noopener noreferrer" class="soundcloud" data-animate>
-      <img class="soundcloud-logo" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA0MCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjZmY4ODAwIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZmYzMzAwIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PGcgZmlsbD0idXJsKCNnKSI+PHJlY3QgeD0iMiIgeT0iMjIiIHdpZHRoPSIzIiBoZWlnaHQ9IjEwIiByeD0iMS41Ii8+PHJlY3QgeD0iNy41IiB5PSIxNiIgd2lkdGg9IjMiIGhlaWdodD0iMTYiIHJ4PSIxLjUiLz48cmVjdCB4PSIxMyIgeT0iMTAiIHdpZHRoPSIzIiBoZWlnaHQ9IjIyIiByeD0iMS41Ii8+PHJlY3QgeD0iMTguNSIgeT0iMTQiIHdpZHRoPSIzIiBoZWlnaHQ9IjE4IiByeD0iMS41Ii8+PHJlY3QgeD0iMjQiIHk9IjgiIHdpZHRoPSIzIiBoZWlnaHQ9IjI0IiByeD0iMS41Ii8+PHJlY3QgeD0iMjgiIHk9IjIyIiB3aWR0aD0iMjgiIGhlaWdodD0iMTAiLz48Y2lyY2xlIGN4PSIzNiIgY3k9IjIyIiByPSI4Ii8+PGNpcmNsZSBjeD0iNDciIGN5PSIxOSIgcj0iMTEiLz48Y2lyY2xlIGN4PSI1NiIgY3k9IjI0IiByPSI4Ii8+PC9nPjwvc3ZnPgo=" alt="SoundCloud" width="58" height="36" loading="lazy" decoding="async"/>
-      <div>
-        <div class="soundcloud-kicker">Listen</div>
-        <h3>Selecta Hub on SoundCloud</h3>
-        <p>Mixes, edits and exclusive selections from the Selecta Hub crew. Free to stream, new uploads dropping regularly.</p>
-      </div>
-      <span class="go">Open SoundCloud <span class="arrow">→</span></span>
-    </a>
-    -->
-
+    <div class="head head--flat"><h2 class="d" data-lines=""><span class="ln" style="--i:0"><span>News</span></span></h2></div>
+    <ul class="news__grid"><li class="nw nw--lead" data-r="" style="--i:0"><a href="news-selecta-tool.html"><img src="assets/img/news/selecta-tool-studio-hero.jpg" alt="" loading="lazy" style="object-position:center 34%"><span class="nw__b"><h3 class="nw__t">Selecta Tool Update</h3><span class="nw__go">Read<i aria-hidden="true">&rarr;</i></span></span></a></li><li class="nw " data-r="" style="--i:1"><a href="news-masicka-forever-1ne.html"><img src="assets/img/pool/dancehall.jpg" alt="" loading="lazy" style="object-position:center 25%"><span class="nw__b"><h3 class="nw__t">Masicka headlines Forever 1NE</h3><span class="nw__go">Read<i aria-hidden="true">&rarr;</i></span></span></a></li><li class="nw " data-r="" style="--i:2"><a href="news-serato-5-released.html"><img src="assets/img/news/serato-lucid-beatgrids.jpg" alt="" loading="lazy" style="object-position:center"><span class="nw__b"><h3 class="nw__t">Serato DJ Pro 5.0 is here</h3><span class="nw__go">Read<i aria-hidden="true">&rarr;</i></span></span></a></li><li class="nw " data-r="" style="--i:3"><a href="news-popcaan-us-visa.html"><img src="assets/img/news/popcaan.jpg" alt="" loading="lazy" style="object-position:center 25%"><span class="nw__b"><h3 class="nw__t">Popcaan gets his US visa</h3><span class="nw__go">Read<i aria-hidden="true">&rarr;</i></span></span></a></li></ul>
   </div>
-
-  <div class="wrap">
-    <div class="band">
-      <div class="band-about" data-animate>
-        <div class="kicker">About</div>
-        <h3>Built for <span class="g">DJs.</span></h3>
-        <p><strong>Selecta Hub</strong> is a growing suite of tools, music resources, and community built for DJs: crate management, curated libraries, sound effects, live radio, and bookings, all in one place.</p>
-      </div>
-      <a href="https://chat.whatsapp.com/BCyfZkn0THvGNXu088QtlU?mode=gi_t" target="_blank" rel="noopener noreferrer" class="band-comm" data-animate>
-        <div class="comm-top">
-          <img src="whatsapp-64.png" alt="WhatsApp" class="wa-icon" width="24" height="24" loading="lazy" decoding="async"/>
-          <div class="kicker">Community</div>
-        </div>
-        <h3>Join the WhatsApp group</h3>
-        <p>Chat about music, share resources, and connect with other DJs and selectors.</p>
-        <span class="go">Join now <span class="arrow">→</span></span>
-      </a>
+</section>
+</div><div id="shopify-section-template--31710940823892__tool" class="shopify-section"><section class="s s-dark tool-promo" id="selecta-tool">
+  <div class="wrap tool-promo__grid">
+    <div class="tool-promo__txt">
+      <p class="tool-promo__brand"><img src="assets/img/selecta-tool-logo-sm.png" alt="" width="56" height="56" loading="lazy"></p>
+      <p class="lab lab--o tool-promo__missed">In case you missed it</p>
+      <h2 class="d" data-lines=""><span class="ln" style="--i:0"><span>Your Serato</span></span><span class="ln" style="--i:1"><span>library,</span></span><span class="ln" style="--i:2"><span>mastered.</span></span></h2>
+      <p class="lede" data-r="">Selecta Tool builds crates from folders, clears duplicates, fixes missing files and cleans up tags. One app for Mac and Windows.</p>
+      <p class="tool-promo__cta"><a class="btn" href="selectatool.html#plans" data-slate="See plans"><span>See plans</span></a></p>
     </div>
+    <form class="tool-promo__form" id="contact-form" action="https://api.web3forms.com/submit" method="post" data-key="3bb9a24e-e6be-4a7d-9232-56d59bb7c729" novalidate>
+      <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true">
+      <h3 class="tool-promo__fh">Contact us</h3>
+      <p class="tool-promo__fs">Questions about Selecta Tool, licenses or the pool? Send a message and we'll get back to you.</p>
+      <label for="cf-name">Name</label><input id="cf-name" name="name" type="text" autocomplete="name" required>
+      <label for="cf-email">Email</label><input id="cf-email" name="email" type="email" autocomplete="email" required>
+      <label for="cf-topic">Topic</label><select id="cf-topic" name="topic"><option>Selecta Tool</option><option>Licensing &amp; purchases</option><option>Music pool</option><option>SelectaFX</option><option>Other</option></select>
+      <label for="cf-msg">Message</label><textarea id="cf-msg" name="message" rows="3" required></textarea>
+      <button class="btn" type="submit"><span>Send message</span></button>
+      <p class="tool-promo__fn" aria-live="polite"></p>
+    </form>
   </div>
+</section>
 
-  <div class="wrap">
-    <div class="contact" data-animate>
-      <div class="contact-head">
-        <h3>Get in touch</h3>
-        <span>Usually reply within 1-2 days</span>
-      </div>
-      <form action="https://api.web3forms.com/submit" method="POST" class="contact-form">
-        <input type="hidden" name="access_key" value="3bb9a24e-e6be-4a7d-9232-56d59bb7c729">
-        <input type="hidden" name="subject" value="Selecta Hub Contact Form">
-        <input type="hidden" name="redirect" value="https://selectahub.com">
-        <div class="form-row">
-          <div class="form-group">
-            <label class="form-label" for="contactName">Name</label>
-            <input type="text" id="contactName" name="name" class="form-input" autocomplete="name" placeholder="Your name" required>
-          </div>
-          <div class="form-group">
-            <label class="form-label" for="contactEmail">Email</label>
-            <input type="email" id="contactEmail" name="email" class="form-input" autocomplete="email" placeholder="your@email.com" required>
-          </div>
-        </div>
-        <div class="form-group">
-          <label class="form-label" for="contactMessage">Message</label>
-          <textarea id="contactMessage" name="message" class="form-input form-textarea" placeholder="What's on your mind?" required></textarea>
-        </div>
-        <button type="submit" class="form-submit">Send Message</button>
-      </form>
-    </div>
+</div>
+<section class="soc" aria-label="Connect with us"><div class="wrap soc__row"><p class="lab lab--o soc__t">Connect with us</p><div class="soc__links"><a class="soc__a" href="https://www.instagram.com/selecta.hub/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg></a><a class="soc__a" href="https://x.com/selectahub" target="_blank" rel="noopener noreferrer" aria-label="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.747l7.73-8.835L1.254 2.25H8.08l4.253 5.622zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a><a class="soc__a" href="https://www.tiktok.com/@selecta.hub" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.27 6.27 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.18 8.18 0 004.79 1.52V6.78a4.85 4.85 0 01-1.02-.09z"/></svg></a><a class="soc__a" href="https://chat.whatsapp.com/BCyfZkn0THvGNXu088QtlU?mode=gi_t" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></a></div></div></section>
+</main>
+<footer class="sfoot"><div class="sfoot__row"><p class="lab">&copy; 2027 Juggernaut Music Group. All rights reserved.</p><nav class="sfoot__links" aria-label="Legal"><a href="mailto:info@selectahub.com">info@selectahub.com</a><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Use</a></nav></div></footer>
 
-  </div>
-  </main>
-
-  <div class="wrap">
-    <footer data-animate>
-      <div class="foot-row">
-        <span class="foot-copy">© 2026 Juggernaut Music Group. All rights reserved.</span>
-        <div class="foot-links">
-          <a href="mailto:info@selectahub.com" class="foot-link">info@selectahub.com</a>
-          <a href="privacy.html" class="foot-link">Privacy Policy</a>
-          <a href="terms.html" class="foot-link">Terms of Use</a>
-        </div>
-        <div class="foot-social">
-          <a href="https://www.instagram.com/selecta.hub/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg></a>
-          <a href="https://x.com/selectahub" target="_blank" rel="noopener noreferrer" aria-label="X"><svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.747l7.73-8.835L1.254 2.25H8.08l4.253 5.622zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
-          <a href="https://www.tiktok.com/@selecta.hub" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><svg viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.27 6.27 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.18 8.18 0 004.79 1.52V6.78a4.85 4.85 0 01-1.02-.09z"/></svg></a>
-        </div>
-      </div>
-    </footer>
-  </div>
-
-  <script>
-    (function() {
-      var root = document.documentElement;
-      var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      var introScreen = document.getElementById('introScreen');
-      var hasSeenIntro = false;
-      try {
-        hasSeenIntro = window.sessionStorage.getItem('sh_intro_seen') === '1';
-      } catch (error) {}
-      var hero = document.getElementById('heroCine');
-      var heroTitle = document.getElementById('heroTitle');
-      var heroSub = document.getElementById('heroSub');
-      var heroFadeTargets = document.querySelectorAll('[data-hero-fade]');
-      var revealTargets = document.querySelectorAll('[data-animate]');
-
-      function splitChars(element) {
-        if (!element) return [];
-        var source = element.getAttribute('data-source-text') || element.textContent;
-        element.setAttribute('data-source-text', source);
-        element.textContent = '';
-        return source.split('').map(function(char, index) {
-          if (char === ' ') {
-            element.appendChild(document.createTextNode(' '));
-            return null;
-          }
-          var span = document.createElement('span');
-          span.textContent = char;
-          span.setAttribute('data-animate', 'hero-char');
-          span.style.transitionDelay = (0.05 + index * 0.003) + 's';
-          element.appendChild(span);
-          return span;
-        }).filter(Boolean);
-      }
-
-      var titleWords = heroTitle ? Array.prototype.slice.call(heroTitle.querySelectorAll('[data-animate="hero-word"]')) : [];
-      titleWords.forEach(function(word, index) {
-        word.style.transitionDelay = (0.18 + index * 0.085) + 's';
-      });
-      var subChars = splitChars(heroSub);
-
-      function revealHero() {
-        if (hero) hero.classList.add('is-visible');
-        titleWords.forEach(function(word) { word.classList.add('is-visible'); });
-        subChars.forEach(function(char) { char.classList.add('is-visible'); });
-        heroFadeTargets.forEach(function(target, index) {
-          window.setTimeout(function() {
-            target.classList.add('is-visible');
-          }, 220 + index * 90);
-        });
-      }
-
-      function initIntro() {
-        if (!introScreen) return revealHero();
-        if (reduceMotion || hasSeenIntro) {
-          introScreen.remove();
-          revealHero();
-          return;
-        }
-        root.classList.add('is-animating');
-        revealHero();
-        try {
-          window.sessionStorage.setItem('sh_intro_seen', '1');
-        } catch (error) {}
-        requestAnimationFrame(function() {
-          introScreen.classList.add('is-ready');
-        });
-        window.setTimeout(function() {
-          introScreen.classList.add('is-exit');
-        }, 260);
-        window.setTimeout(function() {
-          introScreen.classList.add('hidden');
-          revealHero();
-          root.classList.remove('is-animating');
-        }, 420);
-        window.setTimeout(function() {
-          if (introScreen && introScreen.parentNode) introScreen.parentNode.removeChild(introScreen);
-        }, 650);
-      }
-
-      function initScrollReveals() {
-        if (!('IntersectionObserver' in window) || reduceMotion) {
-          revealTargets.forEach(function(target) { target.classList.add('is-visible'); });
-          return;
-        }
-        var observer = new IntersectionObserver(function(entries) {
-          entries.forEach(function(entry) {
-            if (!entry.isIntersecting) return;
-            entry.target.classList.add('is-visible');
-            observer.unobserve(entry.target);
-          });
-        }, { threshold: 0.16, rootMargin: '0px 0px -8% 0px' });
-
-        revealTargets.forEach(function(target, index) {
-          if (target.getAttribute('data-animate') === 'hero-word' || target.getAttribute('data-animate') === 'hero-char') return;
-          target.style.transitionDelay = Math.min(index * 0.05, 0.28) + 's';
-          observer.observe(target);
-        });
-      }
-
-      function initParallax() {
-        if (!hero || reduceMotion) return;
-        var currentX = 0;
-        var currentY = 0;
-
-        function setOffsets(x, y) {
-          currentX += (x - currentX) * 0.12;
-          currentY += (y - currentY) * 0.12;
-          root.style.setProperty('--hero-pan-x', (currentX * -0.65).toFixed(2) + 'px');
-          root.style.setProperty('--hero-pan-y', (currentY * -0.45).toFixed(2) + 'px');
-          root.style.setProperty('--hero-content-x', (currentX * 0.22).toFixed(2) + 'px');
-          root.style.setProperty('--hero-content-y', (currentY * 0.14).toFixed(2) + 'px');
-        }
-
-        window.addEventListener('mousemove', function(event) {
-          var x = (event.clientX / window.innerWidth - 0.5) * 18;
-          var y = (event.clientY / window.innerHeight - 0.5) * 16;
-          setOffsets(x, y);
-        }, { passive: true });
-
-        window.addEventListener('scroll', function() {
-          var offset = Math.min(window.scrollY * 0.06, 18);
-          root.style.setProperty('--bg-shift-y', (-offset * 0.35).toFixed(2) + 'px');
-          root.style.setProperty('--hero-pan-y', (-offset).toFixed(2) + 'px');
-        }, { passive: true });
-      }
-
-      if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', function() {
-          initIntro();
-          initScrollReveals();
-          initParallax();
-        });
-      } else {
-        initIntro();
-        initScrollReveals();
-        initParallax();
-      }
-    })();
-  </script>
-
-  <script>
-    const hamburger = document.getElementById('hamburger');
-    const mobileMenu = document.getElementById('mobileMenu');
-    // Anchor the panel just under the hamburger rather than at a fixed top: the
-    // header can shift vertically as the page scrolls, and a fixed top would then
-    // sit on top of the button.
-    function positionMobileMenu() {
-      const r = hamburger.getBoundingClientRect();
-      document.documentElement.style.setProperty('--menu-top', Math.round(r.bottom + 10) + 'px');
-    }
-    function setMobileMenu(open) {
-      if (open) positionMobileMenu();
-      mobileMenu.classList.toggle('open', open);
-      hamburger.classList.toggle('open', open);
-      hamburger.setAttribute('aria-expanded', open ? 'true' : 'false');
-    }
-    positionMobileMenu();
-    window.addEventListener('resize', positionMobileMenu);
-    window.addEventListener('scroll', () => {
-      if (mobileMenu.classList.contains('open')) positionMobileMenu();
-    }, { passive: true });
-    hamburger.addEventListener('click', e => {
-      e.stopPropagation();
-      setMobileMenu(!mobileMenu.classList.contains('open'));
-    });
-    mobileMenu.addEventListener('click', e => e.stopPropagation());
-    document.addEventListener('click', () => setMobileMenu(false));
-    document.addEventListener('keydown', e => {
-      if (e.key === 'Escape') setMobileMenu(false);
-    });
-    mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
-      setMobileMenu(false);
-    }));
-
-    // ── NEWS: LIVE VERSION NUMBER ──
-    // Fills every [data-app-version] from version.js, so the "Selecta Tool x.x
-    // is out" card never has to be edited by hand when the release moves on.
-    (function() {
-      if (typeof APP_VERSION === 'undefined') return;
-      Array.prototype.forEach.call(document.querySelectorAll('[data-app-version]'), function(el) {
-        el.textContent = APP_VERSION;
-      });
-    })();
-
-    // ── NEWS: SLIDER ──
-    // Moves to the next story every 5 seconds and wraps back to the first.
-    // Swipe (touch) or drag (mouse) to move by hand, tap a dot to jump, or use
-    // the arrow keys once it has focus. It keeps moving while the mouse rests
-    // on it — the slider is big enough on desktop that a hover pause meant it
-    // almost never moved. It holds still mid-drag, while it has keyboard
-    // focus, while it's scrolled off screen or the tab is hidden, and doesn't
-    // auto-advance at all for people who ask for reduced motion.
-    (function() {
-      var slider = document.getElementById('newsSlider');
-      var track = document.getElementById('newsTrack');
-      var dotsWrap = document.getElementById('newsDots');
-      if (!slider || !track || !dotsWrap) return;
-      var slides = Array.prototype.slice.call(track.querySelectorAll('.news-slide'));
-      var count = slides.length;
-      if (!count) return;
-
-      var INTERVAL = 5000;
-      var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      var index = 0;
-      var timer = null;
-      var focused = false, onScreen = true, dragging = false;
-
-      var dots = slides.map(function(slide, i) {
-        slide.setAttribute('role', 'group');
-        slide.setAttribute('aria-roledescription', 'slide');
-        slide.setAttribute('aria-label', (i + 1) + ' of ' + count);
-        var dot = document.createElement('button');
-        dot.type = 'button';
-        dot.className = 'news-dot';
-        dot.setAttribute('aria-label', 'Show story ' + (i + 1));
-        dot.addEventListener('click', function() { goTo(i, true); });
-        dotsWrap.appendChild(dot);
-        return dot;
-      });
-      if (count < 2) dotsWrap.hidden = true;
-
-      function render() {
-        track.style.setProperty('--ns-index', index);
-        slides.forEach(function(slide, i) {
-          var active = i === index;
-          slide.classList.toggle('is-active', active);
-          slide.setAttribute('aria-hidden', active ? 'false' : 'true');
-          slide.tabIndex = active ? 0 : -1;
-        });
-        dots.forEach(function(dot, i) {
-          dot.setAttribute('aria-current', i === index ? 'true' : 'false');
-        });
-      }
-      function goTo(i, byUser) {
-        index = (i + count) % count;
-        // Announce changes people make themselves, not the automatic ones.
-        track.setAttribute('aria-live', byUser ? 'polite' : 'off');
-        render();
-        schedule();
-      }
-      function schedule() {
-        clearTimeout(timer);
-        timer = null;
-        if (reduceMotion || count < 2 || focused || dragging || !onScreen || document.hidden) return;
-        timer = setTimeout(function() { goTo(index + 1, false); }, INTERVAL);
-      }
-
-      // Keyboard focus only: a mouse click on a dot also focuses it, and that
-      // shouldn't stop the slider until something else is clicked.
-      slider.addEventListener('focusin', function(e) {
-        var visible = true;
-        try { visible = e.target.matches(':focus-visible'); } catch (err) {}
-        if (visible) { focused = true; schedule(); }
-      });
-      slider.addEventListener('focusout', function(e) {
-        if (!slider.contains(e.relatedTarget)) { focused = false; schedule(); }
-      });
-      document.addEventListener('visibilitychange', schedule);
-      if ('IntersectionObserver' in window) {
-        new IntersectionObserver(function(entries) {
-          onScreen = entries[0].isIntersecting;
-          schedule();
-        }, { threshold: 0.35 }).observe(slider);
-      }
-      slider.addEventListener('keydown', function(e) {
-        if (e.key === 'ArrowRight') { e.preventDefault(); goTo(index + 1, true); slides[index].focus({ preventScroll: true }); }
-        if (e.key === 'ArrowLeft')  { e.preventDefault(); goTo(index - 1, true); slides[index].focus({ preventScroll: true }); }
-      });
-
-      // ── Swipe / drag ──
-      // Decide the gesture's direction after a few pixels: mostly sideways
-      // moves the slider, mostly up/down is left to the page (touch-action:
-      // pan-y in the CSS). A drag that moved suppresses the link's click.
-      var startX = 0, startY = 0, dx = 0, startTime = 0, pointerId = null, axis = null, suppressClick = false;
-      slider.addEventListener('pointerdown', function(e) {
-        if (e.button !== 0 || e.target.closest('.news-dot')) return;
-        pointerId = e.pointerId;
-        startX = e.clientX; startY = e.clientY; dx = 0; axis = null;
-        startTime = Date.now();
-        suppressClick = false;
-      });
-      slider.addEventListener('pointermove', function(e) {
-        if (e.pointerId !== pointerId) return;
-        var mx = e.clientX - startX, my = e.clientY - startY;
-        if (!axis) {
-          if (Math.abs(mx) < 6 && Math.abs(my) < 6) return;
-          axis = Math.abs(mx) > Math.abs(my) ? 'x' : 'y';
-          if (axis === 'x') {
-            dragging = true;
-            suppressClick = true;
-            slider.classList.add('is-dragging');
-            try { slider.setPointerCapture(e.pointerId); } catch (err) {}
-            schedule();
-          }
-        }
-        if (axis !== 'x') return;
-        dx = mx;
-        track.style.setProperty('--ns-drag', dx + 'px');
-      });
-      function endDrag(e) {
-        if (e.pointerId !== pointerId) return;
-        pointerId = null;
-        if (!dragging) return;
-        dragging = false;
-        slider.classList.remove('is-dragging');
-        track.style.setProperty('--ns-drag', '0px');
-        var width = slider.clientWidth || 1;
-        var fast = Math.abs(dx) > 30 && (Date.now() - startTime) < 280;
-        if (dx < 0 && (fast || -dx > width * 0.18)) goTo(index + 1, true);
-        else if (dx > 0 && (fast || dx > width * 0.18)) goTo(index - 1, true);
-        else schedule();
-      }
-      slider.addEventListener('pointerup', endDrag);
-      slider.addEventListener('pointercancel', endDrag);
-      slider.addEventListener('click', function(e) {
-        if (suppressClick) { e.preventDefault(); e.stopPropagation(); suppressClick = false; }
-      }, true);
-      slider.addEventListener('dragstart', function(e) { e.preventDefault(); });
-
-      render();
-      schedule();
-    })();
-
-    // ── META PRICING ──
-    // Keeps the description / og:description in step with price.js. Nothing on
-    // this page runs on a deadline any more: the advertised price is whatever
-    // PRICES.*.intro says, and a price change means editing price.js and
-    // redeploying.
-    (function() {
-      if (typeof PRICES === 'undefined') return;
-      var basicPrice = PRICES.basic.intro;
-      var proPrice   = PRICES.pro.intro;
-      var desc   = document.querySelector('meta[name="description"]');
-      var ogDesc = document.querySelector('meta[property="og:description"]');
-      if (desc)   desc.setAttribute('content',  'Selecta Hub: DJ tools for Serato. Selecta Tool Basic ' + basicPrice + ' \xb7 Pro ' + proPrice + '. Crates & Sound FX available now.');
-      if (ogDesc) ogDesc.setAttribute('content', 'DJ tools for Serato. Selecta Tool Basic ' + basicPrice + ' \xb7 Pro ' + proPrice + ' \xb7 Selecta Crates \xb7 Sound FX.');
-    })();
-  </script>
-
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "Organization",
-        "@id": "https://selectahub.com/#organization",
-        "name": "Selecta Hub",
-        "url": "https://selectahub.com/",
-        "logo": "https://selectahub.com/logo-mark-180.png",
-        "parentOrganization": {
-          "@type": "Organization",
-          "name": "Juggernaut Music Group"
-        },
-        "sameAs": [
-          "https://www.instagram.com/selecta.hub/",
-          "https://x.com/selectahub",
-          "https://www.tiktok.com/@selecta.hub"
-        ]
-      },
-      {
-        "@type": "WebSite",
-        "@id": "https://selectahub.com/#website",
-        "url": "https://selectahub.com/",
-        "name": "Selecta Hub",
-        "publisher": { "@id": "https://selectahub.com/#organization" }
-      }
-    ]
-  }
-  </script>
-
+<div class="veil" aria-hidden="true" data-default="Cut to"><div class="veil__in"><p class="lab">DJ tools &amp; resources</p><p class="d" data-veil-t="">Selecta Hub</p><p class="lab lab--o">Press play</p></div></div>
+<div class="curx" aria-hidden="true"><div class="cur__r"><div class="cur__c"></div></div></div>
+<div class="curx cury" aria-hidden="true"><div class="cur__r"><div class="cur__c"></div></div></div>
+<div class="cur" aria-hidden="true"><div class="cur__k"><div class="cur__r"><div class="cur__c"></div></div></div><div class="cur__t"></div></div>
+<div class="grain" aria-hidden="true"></div>
+<script src="assets/js/halftone-maps.js" defer=""></script>
+<script src="assets/js/theme.js" defer=""></script>
+<script>(function(){var h=document.documentElement,b=document.querySelector('.hd__burger');if(!b)return;function set(o){h.classList.toggle('menu-open',o);b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Close menu':'Menu')}b.addEventListener('click',function(){set(!h.classList.contains('menu-open'))});document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false)});matchMedia('(min-width:900px)').addEventListener('change',function(e){if(e.matches)set(false)});document.querySelectorAll('.menu a').forEach(function(a){a.addEventListener('click',function(){set(false)})})})()</script>
+<script>setTimeout(function(){var h=document.documentElement,b=document.querySelector('.ttl button');if(h.classList.contains('ttl-on')&&b)b.click()},1100)</script>
+<script>(function(){var f=document.getElementById('contact-form');if(!f)return;var n=f.querySelector('.tool-promo__fn'),b=f.querySelector('button[type=submit]');f.addEventListener('submit',function(e){e.preventDefault();var g=function(k){return f.elements[k].value.trim()};if(!g('name')||!g('email')||!g('message')||f.elements.email.validity.typeMismatch){n.textContent='Please fill in your name, a valid email and a message.';return}if(f.elements.botcheck.checked)return;var key=f.dataset.key;if(!key||key.indexOf('YOUR_')===0){n.textContent='Form is not connected yet. Email info@selectahub.com in the meantime.';return}b.disabled=true;n.textContent='Sending...';fetch(f.action,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:key,subject:'['+g('topic')+'] Message from '+g('name'),from_name:'Selecta Hub website',name:g('name'),email:g('email'),topic:g('topic'),message:g('message')})}).then(function(r){return r.json()}).then(function(d){if(d.success){f.reset();n.textContent='Message sent. Thank you, we will get back to you soon.'}else{n.textContent='Something went wrong. Please email info@selectahub.com.'}}).catch(function(){n.textContent='Something went wrong. Please email info@selectahub.com.'}).then(function(){b.disabled=false})})})()</script>
+<script>(function(){var p=document.getElementById('more-menu');if(!p)return;function open(){p.classList.add('is-open');document.body.style.overflow='hidden'}function close(){p.classList.remove('is-open');document.body.style.overflow=''}document.addEventListener('click',function(e){var t=e.target;if(!t.closest)return;var m=t.closest('.hero__cta a[data-slate="More"]');if(m){e.preventDefault();e.stopImmediatePropagation();open();return}if(p.classList.contains('is-open')&&(t.closest('[data-more-close]')||t.closest('#more-menu a[href]')))close()},true);document.addEventListener('keydown',function(e){if(e.key==='Escape')close()})})()</script>
 </body>
-</html>
