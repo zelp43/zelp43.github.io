@@ -1,297 +1,181 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8"/>
-  <link rel="icon" type="image/png" href="favicon-64.png"/>
-  <link rel="apple-touch-icon" href="logo-mark-180.png"/>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Privacy Policy · Selecta Hub</title>
-  <meta name="description" content="Selecta Hub Privacy Policy: how we collect, use, and protect your information."/>
-  <link rel="canonical" href="https://selectahub.com/privacy.html"/>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"/>
-  <link rel="stylesheet" href="site.css"/>
-  <script src="site.js" defer></script>
-  <style>
-    :root {
-      --black:    #0a0a0a;
-      --card:     #111111;
-      --card-2:   #161616;
-      --border:   #222222;
-      --border-h: #333333;
-      --text:     #eeeeee;
-      --muted:    #8a8a8a;
-      --green:    #2ecc40;
-      --gold:     #ffc107;
-      --wa:       #25d366;
-    }
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      background: var(--black);
-      color: var(--text);
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      -webkit-font-smoothing: antialiased;
-    }
-    a { color: inherit; }
-    .wrap { max-width: 1180px; margin: 0 auto; padding: 0 40px; }
-    @media (max-width: 640px) { .wrap { padding: 0 22px; } }
+<!DOCTYPE html><html lang="en-US"><head><meta charset="utf-8">
 
-    /* ── HEADER ── */
-    header { padding: 26px 0 0; position: sticky; top: 0; z-index: 200; background: var(--black); }
-    .head-row { display: flex; align-items: center; justify-content: space-between; }
-    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
-    .brand img { width: 34px; height: 34px; object-fit: contain; }
-    .brand-word { font-size: 1.05rem; font-weight: 800; letter-spacing: 0.5px; color: var(--text); }
-    nav { display: flex; gap: 30px; }
-    .nav-link { font-size: 0.82rem; font-weight: 600; text-decoration: none; color: var(--muted); position: relative; padding-bottom: 2px; }
-    .nav-link::after { content: ''; position: absolute; left: 0; right: 100%; bottom: 0; height: 1.5px; background: var(--green); transition: right 0.25s ease; }
-    .nav-link:hover { color: var(--text); }
-    .nav-link:hover::after { right: 0; }
-    .head-rule { height: 1px; background: var(--border); margin-top: 22px; }
-    .hamburger {
-      display: none; position: relative; align-items: center; justify-content: center; width: 46px; height: 46px;
-      cursor: pointer; padding: 0; background: rgba(26,26,26,0.94);
-      border: 1px solid rgba(255,255,255,0.12); border-radius: 15px; outline: none;
-      box-shadow: 0 12px 28px rgba(0,0,0,0.3);
-      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); transition: transform 0.22s ease, border-color 0.22s ease, background 0.22s ease;
-    }
-    .hamburger:hover { transform: translateY(-1px); border-color: rgba(255,255,255,0.22); background: rgba(34,34,34,0.96); }
-    .hamburger span {
-      display: block; position: absolute; width: 20px; height: 2px; border-radius: 999px;
-      background: rgba(245,245,245,0.92);
-      transition: transform 0.32s cubic-bezier(.22,1,.36,1), opacity 0.22s ease, width 0.22s ease;
-    }
-    .hamburger span:nth-child(1) { transform: translateY(-6px); }
-    .hamburger span:nth-child(2) { transform: translateY(0); }
-    .hamburger span:nth-child(3) { transform: translateY(6px); }
-    .hamburger.open span:nth-child(1) { transform: translateY(0) rotate(45deg); }
-    .hamburger.open span:nth-child(2) { opacity: 0; width: 0; }
-    .hamburger.open span:nth-child(3) { transform: translateY(0) rotate(-45deg); }
-    @media (max-width: 640px) { nav { display: none; } .hamburger { display: flex; } }
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a0a08"><title>Privacy Policy | Selecta Hub</title>
+<meta property="og:site_name" content="Selecta Hub">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Privacy Policy">
+<meta property="og:description" content="Selecta Hub: DJ tools, a music pool and sound FX for serious DJs.">
+<meta property="og:url" content="https://selectahub.com/privacy.html">
+<meta property="og:image" content="https://selectahub.com/assets/img/og/home.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://selectahub.com/assets/img/og/home.jpg">
 
-    .mobile-menu {
-      position: fixed; top: 100px; right: 16px; left: auto; bottom: auto; width: min(272px, calc(100vw - 32px));
-      padding: 14px; background: linear-gradient(180deg, rgba(34,34,34,0.94), rgba(10,10,10,0.97));
-      border: 1px solid rgba(255,255,255,0.12); border-radius: 24px; box-shadow: 0 28px 70px rgba(0,0,0,0.42), inset 0 1px 0 rgba(255,255,255,0.08);
-      backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); z-index: 500; display: flex; flex-direction: column;
-      align-items: stretch; justify-content: flex-start; gap: 4px; opacity: 0; visibility: hidden; pointer-events: none;
-      transform: translate3d(0, -14px, 0) scale(0.96); transform-origin: top right;
-      transition: opacity 0.22s ease, transform 0.32s cubic-bezier(.22,1,.36,1), visibility 0.22s ease;
-    }
-    .mobile-menu.open { opacity: 1; visibility: visible; pointer-events: auto; transform: translate3d(0, 0, 0) scale(1); }
-    .mobile-link { font-size: 0.98rem; font-weight: 800; letter-spacing: -0.01em; color: var(--muted); text-decoration: none; padding: 11px 12px; border-radius: 12px; text-align: left; transition: background 0.18s ease, color 0.18s ease, transform 0.18s ease; }
-    .mobile-link:hover { color: var(--text); }
-    .mobile-link:hover, .mobile-link:focus-visible { background: rgba(255,255,255,0.05); color: var(--text); transform: translateX(2px); }
-    .mobile-socials { display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: 14px; padding-top: 14px; border-top: 1px solid rgba(255,255,255,0.08); }
-    .mobile-social-btn {
-      display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 10px;
-      background: var(--card-2); border: 1px solid var(--border); color: var(--muted); text-decoration: none;
-    }
-    .mobile-social-btn:hover { border-color: var(--border-h); color: var(--text); }
-    .mobile-social-btn svg { width: 18px; height: 18px; fill: currentColor; }
+<link rel="icon" type="image/png" href="assets/img/favicon-64.png">
+<link rel="apple-touch-icon" href="assets/img/logo-mark-180.png">
+<meta name="description" content="Selecta Hub: DJ tools, a music pool and sound FX for serious DJs.">
+<link rel="canonical" href="https://selectahub.com/privacy.html">
 
-    /* ── DOC PAGE ── */
-    .doc-hero { padding: 56px 0 40px; border-bottom: 1px solid var(--border); }
-    .doc-title { font-size: clamp(2.4rem, 7vw, 4.6rem); font-weight: 900; letter-spacing: -0.03em; line-height: 0.98; text-transform: uppercase; color: var(--text); }
-    .doc-updated { font-size: 0.82rem; color: var(--muted); margin-top: 22px; }
 
-    .doc-body { max-width: 680px; margin: 0 auto; padding: 50px 0 70px; }
-    .doc-section { margin-bottom: 46px; }
-    .doc-section:last-child { margin-bottom: 0; }
-    .doc-section h2 {
-      font-size: 0.78rem; font-weight: 800; letter-spacing: 2px; text-transform: uppercase;
-      color: var(--text); margin-bottom: 16px; padding-bottom: 14px;
-      border-bottom: 1px solid var(--border);
-    }
-    .doc-section p, .doc-section li {
-      font-size: 1rem; color: var(--muted); line-height: 1.85;
-    }
-    .doc-section p + p { margin-top: 16px; }
-    .doc-section ul { list-style: none; padding-left: 0; margin-top: 14px; }
-    .doc-section li { margin-bottom: 12px; }
-    .doc-section li:last-child { margin-bottom: 0; }
-    .doc-section a { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
-    .doc-section a:hover { color: var(--green); }
-    .doc-section strong { color: var(--text); font-weight: 700; }
+<script>/* INTRO TITLES ARE OFF. To bring them back, change the next line to window.SHOW_INTRO=true */window.SHOW_INTRO=false;</script>
+<script>(function(d){var c='js';try{if(matchMedia('(prefers-reduced-motion: reduce)').matches)c+=' rm';else if(window.SHOW_INTRO&&!sessionStorage.getItem('tscc-ttl'))c+=' ttl-on'}catch(e){}d.className=c})(document.documentElement)</script>
+<link href="assets/fonts/druk-condensed-super.woff2" as="font" type="font/woff2" rel="preload">
+<style>
+.hd__word{font-size:clamp(34px,4.2vw,46px)!important}
+.hd__logo,.hd__logo:hover,.hd__logo *{text-decoration:none!important;border-bottom:0!important;background-image:none!important}
+.hero__cta{display:flex;flex-wrap:nowrap!important;gap:clamp(4px,1.2vw,10px);max-width:100%}
+.hero__cta .btn{font-size:clamp(17px,5.4vw,28px)!important;padding:.5em clamp(5px,1.6vw,14px) .4em!important;letter-spacing:.03em!important;white-space:nowrap;flex:0 1 auto;min-width:0;min-height:0!important;gap:.6em}
+.hero__cta .btn span{letter-spacing:inherit}
+:root{--dock:0px!important}
+.cur.on .cur__r,.curx.on .cur__r{transform:scale(1.25)!important}
+.mani__lines .ln:last-child{color:var(--orange)!important}
+.mani .lede{color:var(--cream)!important}
+.news__grid{display:grid;gap:clamp(16px,2.5vw,32px);margin-top:clamp(24px,4vw,48px)}
+@media(min-width:900px){.news__grid{grid-template-columns:repeat(3,1fr)}}
+.news__card{border-top:2px solid var(--ink);padding-top:16px}
+.news__card .lab{color:var(--orange);margin-bottom:10px}
+.news__card h3{font:900 clamp(26px,2.6vw,36px)/1 var(--druk)!important;text-transform:uppercase;margin:0 0 12px}
+.news__card p:last-child{line-height:1.5;max-width:44ch}
+.sfoot{background:var(--ink);color:var(--cream);border-top:2px solid var(--orange);padding:28px var(--pad) calc(28px + env(safe-area-inset-bottom))}
+.sfoot__row{display:flex;flex-wrap:wrap;gap:14px 32px;justify-content:space-between;align-items:center;max-width:1400px;margin:0 auto}
+.sfoot .lab{margin:0;color:var(--mute)}
+.sfoot__links{display:flex;flex-wrap:wrap;gap:10px 28px}
+.sfoot__links a{font:900 20px/1 var(--druk);text-transform:uppercase;letter-spacing:.03em;text-decoration:none;position:relative;padding:6px 0 2px}
+.sfoot__links a:after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--orange);transform:scaleX(0);transform-origin:left;transition:transform .3s var(--ease)}
+.sfoot__links a:hover:after,.sfoot__links a:focus-visible:after{transform:none}
+.doc{padding-top:calc(var(--hd) + 8px)}
+.doc__top{padding-block:clamp(40px,7vw,96px) clamp(24px,4vw,48px)!important}
+.doc__back{text-decoration:none;color:var(--orange)}
+.doc__back:hover{color:var(--cream)}
+.doc__h1{font-size:clamp(64px,13vw,170px)!important;line-height:.88;text-transform:uppercase;margin:18px 0 0}
+.doc__h1 span:last-child{color:var(--orange)}
+.doc__upd{margin:28px 0 0!important;color:var(--mute)}
+.doc__body{padding-top:0!important}
+.doc__wrap{max-width:980px;margin:0 auto;border-top:1px solid var(--line)}
+.doc__sec{display:grid;gap:10px 28px;padding:clamp(26px,4vw,44px) 0;border-bottom:1px solid var(--line)}
+@media(min-width:760px){.doc__sec{grid-template-columns:90px 1fr}}
+.doc__n{color:var(--orange);margin:6px 0 0!important}
+.doc__sec h2{font:900 clamp(30px,3.6vw,46px)/1 var(--druk)!important;text-transform:uppercase;margin:0 0 16px}
+.doc__sec p,.doc__sec li{font-size:1rem;line-height:1.7;color:var(--cream);opacity:.86;max-width:68ch}
+.doc__sec p+p{margin-top:14px}
+.doc__sec ul{list-style:none;margin:14px 0 0;padding:0}
+.doc__sec li{position:relative;padding-left:22px;margin-bottom:10px}
+.doc__sec li:before{content:"";position:absolute;left:0;top:.68em;width:10px;height:2px;background:var(--orange)}
+.doc__sec strong{color:var(--cream);opacity:1;font-weight:700}
+.doc__sec a{color:var(--cream);text-decoration-color:var(--orange);text-underline-offset:3px}
+.doc__sec a:hover{color:var(--orange)}
+.hd__burger,.menu{display:none}
+@media(max-width:899px){
+.hd__burger{display:block;position:relative;width:48px;height:40px;margin-right:-6px;color:var(--cream)}
+.hd__burger i{position:absolute;left:10px;right:10px;height:2px;background:currentColor;transition:transform .4s var(--ease),top .4s var(--ease),background .2s}
+.hd__burger i:nth-child(1){top:14px}.hd__burger i:nth-child(2){top:24px;right:18px}
+.menu-open .hd__burger i{background:var(--orange)}
+.menu-open .hd__burger i:nth-child(1){top:19px;transform:rotate(45deg)}
+.menu-open .hd__burger i:nth-child(2){top:19px;right:10px;transform:rotate(-45deg)}
+.menu{display:flex;flex-direction:column;position:fixed;left:0;right:0;top:var(--hd);bottom:0;z-index:59;background:var(--ink);padding:8px var(--pad) calc(24px + env(safe-area-inset-bottom));overflow-y:auto;visibility:hidden;opacity:0;transform:translateY(-12px);transition:opacity .3s,transform .4s var(--ease),visibility 0s .4s}
+.menu-open .menu{visibility:visible;opacity:1;transform:none;transition:opacity .3s,transform .4s var(--ease)}
+.menu-open{overflow:hidden}.menu-open .dock{display:none}
+.menu ul{list-style:none;margin:0;padding:0}
+.menu li{border-bottom:1px solid var(--line)}
+.menu a{position:relative;overflow:hidden;display:flex;align-items:baseline;gap:18px;padding:18px 0 12px;text-decoration:none;color:var(--cream);font:900 clamp(46px,14vw,76px)/.95 var(--druk);text-transform:uppercase;letter-spacing:.01em}
+.menu a:after{content:"";position:absolute;inset:0;background:var(--orange);transform:translateY(101%);transition:transform .3s var(--ease);z-index:0}
+.menu a>*{position:relative;z-index:1}
+.menu a:active{color:var(--ink)}.menu a:active:after{transform:none}
+.menu a:active .menu__n{color:var(--ink)}
+.menu a[aria-current]{color:var(--orange)}
+.menu__n{font:700 10.5px/1 var(--wide);letter-spacing:.08em;color:var(--mute);min-width:2.2em}
+.menu__go{margin-left:auto;font:900 .5em/1 var(--druk);color:var(--orange)}
+.menu a:active .menu__go{color:var(--ink)}
+.menu li{opacity:0;transform:translateY(14px);transition:opacity .4s,transform .5s var(--ease)}
+.menu-open .menu li{opacity:1;transform:none}
+.menu-open .menu li:nth-child(2){transition-delay:.05s}.menu-open .menu li:nth-child(3){transition-delay:.1s}.menu-open .menu li:nth-child(4){transition-delay:.15s}.menu-open .menu li:nth-child(5){transition-delay:.2s}.menu-open .menu li:nth-child(6){transition-delay:.25s}.menu-open .menu li:nth-child(7){transition-delay:.3s}
+.menu__foot{margin-top:auto;padding-top:28px;color:var(--mute);display:flex;justify-content:space-between;gap:14px}
+.menu__foot a{display:inline;padding:0;font:700 10.5px/1.3 var(--wide);letter-spacing:.08em;color:var(--cream);overflow:visible}.menu__foot a:after{display:none}
+}
+.hd__word{font:900 clamp(26px,3vw,34px)/1 var(--druk);text-transform:uppercase;color:var(--cream);letter-spacing:.01em;display:block}
+.hero__art video{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;opacity:.7;filter:saturate(.9) contrast(1.05)}
+@font-face { font-family: "Druk Cond"; src: url("assets/fonts/druk-condensed-super.woff2") format("woff2"); font-weight: 900; font-style: normal; font-display: swap; }
+@font-face { font-family: "Druk Cond"; src: url("assets/fonts/druk-condensed-super-italic.woff2") format("woff2"); font-weight: 900; font-style: italic; font-display: swap; }
+@font-face { font-family: "Druk Wide"; src: url("assets/fonts/druk-wide-bold.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Druk Cond Fallback"; src: local("Impact"); font-weight: 900; size-adjust: 56.7%; ascent-override: 131.3%; descent-override: 29.5%; line-gap-override: 8.8%; }
+@font-face { font-family: "Druk Wide Fallback"; src: local("Arial Black"); font-weight: 700; size-adjust: 136.8%; ascent-override: 74.4%; descent-override: 18.9%; line-gap-override: 2.1%; }
+</style>
 
-    /* ── FOOTER ── */
-    footer { border-top: 1px solid var(--border); padding: 22px 0 40px; }
-    .foot-row { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
-    .foot-copy { font-size: 0.75rem; color: var(--muted); }
-    .foot-links { display: flex; gap: 22px; flex-wrap: wrap; }
-    .foot-link { font-size: 0.75rem; color: var(--muted); text-decoration: none; }
-    .foot-link:hover { color: var(--text); }
-    .foot-social { display: flex; gap: 14px; }
-    .foot-social a { color: var(--muted); }
-    .foot-social a:hover { color: var(--text); }
-    .foot-social svg { width: 15px; height: 15px; fill: currentColor; }
-  </style>
-</head>
-<body>
+<link href="assets/css/theme.css?v=20261224" rel="stylesheet" type="text/css" media="all">
 
-  <a class="skip-link" href="#main-content">Skip to content</a>
+<meta id="in-context-paypal-metadata" data-shop-id="108473778516" data-venmo-supported="false" data-environment="production" data-locale="en_US" data-paypal-v4="true" data-currency="EUR">
+<meta name="request-id" content="85c0d2d7-b37e-42b8-815f-11e801583f26-1797811817">
+<link rel="stylesheet" href="assets/css/vc-nudge-buttons.css"><script src="assets/js/no-transitions.js"></script></head>
+<body class="t-page">
+<a class="skip" href="index.html">Skip to the content</a>
+<div class="ttl"><i></i><i></i><p>Selecta Hub</p><p>presents</p><p>Tools for the people behind the decks</p><p>Press play</p><button type="button">Skip the titles</button></div>
+<!-- BEGIN sections: header-group -->
+<div id="shopify-section-sections--31710940987732__header" class="shopify-section shopify-section-group-header-group"><header class="hd">
+  <a class="hd__logo" href="index.html" data-slate="Selecta Hub" aria-label="Selecta Hub, home"><span class="hd__word">Selecta Hub</span>
+</a>
+  <p class="hd__tc" aria-hidden="true"><b>●</b> REC <span data-tc="">00:00:00:00</span></p>
+  <button class="hd__burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
+  <!-- HIDDEN FOR NOW (Objects/Doctrine/Initiation/Questions/Offering) -->
 
-  <div class="wrap">
-    <header>
-      <div class="head-row">
-        <a href="index.html" class="brand">
-          <img src="logo-mark-96.png" alt="Selecta Hub logo" width="34" height="34"/>
-          <span class="brand-word">SELECTA HUB</span>
-        </a>
-        <nav>
-          <a href="selectatool.html" class="nav-link">Selecta Tool</a>
-          <a href="selectacrates.html" class="nav-link">Crates</a>
-          <a href="selectasoundfx.html" class="nav-link">Sound FX</a>
-          <a href="mailto:info@selectahub.com" class="nav-link">Contact</a>
-        </nav>
-        <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu"><span></span><span></span><span></span></button>
-      </div>
-      <div class="head-rule"></div>
-    </header>
+</header>
+<div class="menu" id="menu"><nav aria-label="Menu"><ul><li><a href="index.html"><span class="menu__n">01</span><span>Home</span><span class="menu__go" aria-hidden="true">&rarr;</span></a></li><li><a href="selectatool.html"><span class="menu__n">02</span><span>Selecta Tool</span><img class="menu__logo" src="assets/img/selecta-tool-logo-sm.png" alt="" style="width:.84em;height:.84em;object-fit:contain;align-self:baseline;margin:0 0 -.07em -6px"><span class="menu__go" aria-hidden="true">&rarr;</span></a></li><li><a href="pool.html"><span class="menu__n">03</span><span>Selecta Pool</span><span class="menu__go" aria-hidden="true">&rarr;</span></a></li><li><a href="selecta-fx.html"><span class="menu__n">04</span><span>SelectaFX</span><span class="menu__go" aria-hidden="true">&rarr;</span></a></li><li><a href="index.html#news"><span class="menu__n">05</span><span>News</span><span class="menu__go" aria-hidden="true">&rarr;</span></a></li><li><a href="monthly-picks.html"><span class="menu__n">06</span><span>Monthly Picks</span><span class="menu__go" aria-hidden="true">&rarr;</span></a></li><li><a href="other-apps.html"><span class="menu__n">07</span><span>Other Tools</span><span class="menu__go" aria-hidden="true">&rarr;</span></a></li></ul></nav><p class="menu__foot"><span class="lab" style="margin:0;color:inherit">Selecta Hub</span><a href="mailto:info@selectahub.com">info@selectahub.com</a></p></div>
 
-    <div class="mobile-menu" id="mobileMenu">
-      <a href="index.html" class="mobile-link">Home</a>
-      <a href="selectatool.html" class="mobile-link">Selecta Tool</a>
-      <a href="selectacrates.html" class="mobile-link">Crates</a>
-      <a href="selectasoundfx.html" class="mobile-link">Sound FX</a>
-      <a href="mailto:info@selectahub.com" class="mobile-link">Contact</a>
-      <div class="mobile-socials">
-        <a href="https://www.instagram.com/selecta.hub/" target="_blank" rel="noopener noreferrer" class="mobile-social-btn" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg></a>
-        <a href="https://x.com/selectahub" target="_blank" rel="noopener noreferrer" class="mobile-social-btn" aria-label="X"><svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.747l7.73-8.835L1.254 2.25H8.08l4.253 5.622zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
-        <a href="https://www.tiktok.com/@selecta.hub" target="_blank" rel="noopener noreferrer" class="mobile-social-btn" aria-label="TikTok"><svg viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.27 6.27 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.18 8.18 0 004.79 1.52V6.78a4.85 4.85 0 01-1.02-.09z"/></svg></a>
-        <a href="https://chat.whatsapp.com/BCyfZkn0THvGNXu088QtlU?mode=gi_t" target="_blank" rel="noopener noreferrer" class="mobile-social-btn" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></a>
-      </div>
-    </div>
-
-    <main id="main-content" tabindex="-1">
-    <section class="doc-hero">
-      <h1 class="doc-title">PRIVACY<br>POLICY.</h1>
-      <p class="doc-updated">Last updated: July 24, 2026</p>
-    </section>
-
-    <div class="doc-body">
-      <div class="doc-section">
-        <h2>1. Overview</h2>
-        <p>Selecta Hub ("we", "us", or "our") is operated by Juggernaut Music Group. This Privacy Policy explains how we collect, use, and safeguard your information when you visit <strong>selectahub.com</strong> or use any of our products, including Selecta Tool, Selecta Crates, Selecta Sound FX, and FolderFix.</p>
-        <p>By using the site or our products, you agree to the practices described in this policy.</p>
-      </div>
-
-      <div class="doc-section">
-        <h2>2. Information We Collect</h2>
-        <p>We collect only what we need to provide our services:</p>
+</div>
+<!-- END sections: header-group -->
+<main id="main" class="doc">
+<section class="s s-dark doc__top"><div class="wrap">
+<p class="lab"><a href="index.html" class="doc__back">&larr; Selecta Hub</a></p>
+<h1 class="d doc__h1"><span>Privacy</span> <span>policy.</span></h1>
+<p class="lab doc__upd">Last updated: January 2027</p>
+</div></section>
+<section class="s s-dark doc__body"><div class="wrap doc__wrap">
+<section class="doc__sec"><p class="lab doc__n">01</p><div><h2>Overview</h2><p>Selecta Hub ("we", "us", or "our") is operated by Juggernaut Music Group. This Privacy Policy explains how we collect, use, and safeguard your information when you visit <strong>selectahub.com</strong> or use any of our products, including Selecta Tool, Selecta Pool, SelectaFX, and FolderFix.</p>
+        <p>By using the site or our products, you agree to the practices described in this policy.</p></div></section>
+<section class="doc__sec"><p class="lab doc__n">02</p><div><h2>Information We Collect</h2><p>We collect only what we need to provide our services:</p>
         <ul>
           <li><strong>Contact form submissions</strong> · your name and email address when you reach out to us via the contact form on the homepage.</li>
           <li><strong>Purchase information</strong> · when you purchase a product, payment and order details are processed by our third-party payment providers (e.g. Gumroad). We do not store your payment card details.</li>
           <li><strong>License keys</strong> · we may generate and associate a license key with your email address to validate product purchases.</li>
           <li><strong>Usage data</strong> · basic, non-personal technical data (such as app version and OS type) may be collected to help us improve our software. No personally identifiable information is included.</li>
-        </ul>
-      </div>
-
-      <div class="doc-section">
-        <h2>3. How We Use Your Information</h2>
-        <ul>
+          <li><strong>SelectaID audio</strong> · SelectaID is an optional Mac feature that identifies songs. It works on the audio you choose to scan: a file, your microphone or your computer's audio. It uses Apple's ShazamKit, which turns the audio into a signature (a digital fingerprint) on your Mac. The signature is sent over the internet to Shazam to find a match. The audio itself is not shared with Apple, and the signature cannot be turned back into audio. Nothing from SelectaID is sent to us or our servers.</li>
+        </ul></div></section>
+<section class="doc__sec"><p class="lab doc__n">03</p><div><h2>How We Use Your Information</h2><ul>
           <li>To respond to your contact form messages.</li>
           <li>To deliver and validate product licenses.</li>
           <li>To send important product updates (e.g. new versions, security notices). You may opt out at any time.</li>
           <li>To improve our products and website based on aggregate usage patterns.</li>
         </ul>
-        <p>We do not sell, rent, or trade your personal information to any third party.</p>
-      </div>
-
-      <div class="doc-section">
-        <h2>4. Third-Party Services</h2>
-        <p>We use the following third-party services that may process data on our behalf:</p>
+        <p>We do not sell, rent, or trade your personal information to any third party.</p></div></section>
+<section class="doc__sec"><p class="lab doc__n">04</p><div><h2>Third-Party Services</h2><p>We use the following third-party services that may process data on our behalf:</p>
         <ul>
+          <li><strong>Shazam (Apple)</strong> · identifies songs when you use SelectaID in Selecta Tool.</li>
           <li><strong>Web3Forms</strong> · processes contact form submissions.</li>
-          <li><strong>Gumroad</strong> · handles payment processing for FolderFix and other products sold via Gumroad.</li>
-          <li><strong>Google Fonts</strong> · loads the Inter typeface; Google may log the request.</li>
+          <li><strong>Gumroad</strong> · handles payment processing for Selecta Tool, FolderFix and other products sold via Gumroad.</li>
+          <li><strong>Google Fonts</strong> · loads the Bebas Neue typeface; Google may log the request.</li>
         </ul>
-        <p>Each third party operates under its own privacy policy. We are not responsible for their data practices.</p>
-      </div>
+        <p>Each third party operates under its own privacy policy. We are not responsible for their data practices.</p></div></section>
+<section class="doc__sec"><p class="lab doc__n">05</p><div><h2>Cookies</h2><p>Selecta Hub does not use tracking or advertising cookies. Third-party services embedded in the site (such as Google Fonts) may set their own cookies in accordance with their policies.</p></div></section>
+<section class="doc__sec"><p class="lab doc__n">06</p><div><h2>Data Retention</h2><p>Contact form messages are retained only as long as necessary to respond to your inquiry. License records are kept for the duration of your purchase to support validation and support requests. You may request deletion of your data at any time by emailing us.</p></div></section>
+<section class="doc__sec"><p class="lab doc__n">07</p><div><h2>Security</h2><p>We take reasonable technical and organizational measures to protect the information we collect from loss, misuse, and unauthorized access. However, no method of transmission over the internet or electronic storage is 100% secure, and we cannot guarantee absolute security.</p></div></section>
+<section class="doc__sec"><p class="lab doc__n">08</p><div><h2>Legal Disclosure &amp; Business Transfers</h2><p>We may disclose your information where required to do so by law, or where we believe in good faith that disclosure is necessary to comply with a legal obligation, protect and defend our rights or property, investigate possible wrongdoing, or protect the safety of our users or the public.</p>
+        <p>If Juggernaut Music Group is involved in a merger, acquisition, or sale of assets, your information may be transferred as part of that transaction. We will notify you of any such change and any choices you may have.</p></div></section>
+<section class="doc__sec"><p class="lab doc__n">09</p><div><h2>Your Rights</h2><p>Depending on your location, you may have rights to access, correct, or delete personal data we hold about you. To exercise any of these rights, contact us at <a href="mailto:info@selectahub.com">info@selectahub.com</a>.</p></div></section>
+<section class="doc__sec"><p class="lab doc__n">10</p><div><h2>Children's Privacy</h2><p>Selecta Hub is not directed at anyone under 16. We do not knowingly collect personal information from anyone under 16. If you believe we have inadvertently collected such data, please contact us and we will promptly delete it.</p></div></section>
+<section class="doc__sec"><p class="lab doc__n">11</p><div><h2>Changes to This Policy</h2><p>We may update this Privacy Policy from time to time. When we do, we will revise the "Last updated" date at the top of this page. Continued use of our site or products after changes constitutes your acceptance of the updated policy.</p></div></section>
+<section class="doc__sec"><p class="lab doc__n">12</p><div><h2>Contact</h2><p>Questions about this Privacy Policy? Reach us at <a href="mailto:info@selectahub.com">info@selectahub.com</a>.</p></div></section>
+</div></section>
+</main>
+<footer class="sfoot"><div class="sfoot__row"><p class="lab">&copy; 2027 Juggernaut Music Group. All rights reserved.</p><nav class="sfoot__links" aria-label="Legal"><a href="mailto:info@selectahub.com">info@selectahub.com</a><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Use</a></nav></div></footer>
 
-      <div class="doc-section">
-        <h2>5. Cookies</h2>
-        <p>Selecta Hub does not use tracking or advertising cookies. Third-party services embedded in the site (such as Google Fonts) may set their own cookies in accordance with their policies.</p>
-      </div>
+<div class="veil" aria-hidden="true" data-default="Cut to"><div class="veil__in"><p class="lab">DJ tools &amp; resources</p><p class="d" data-veil-t="">Selecta Hub</p><p class="lab lab--o">Press play</p></div></div>
+<div class="curx" aria-hidden="true"><div class="cur__r"><div class="cur__c"></div></div></div>
+<div class="curx cury" aria-hidden="true"><div class="cur__r"><div class="cur__c"></div></div></div>
+<div class="cur" aria-hidden="true"><div class="cur__k"><div class="cur__r"><div class="cur__c"></div></div></div><div class="cur__t"></div></div>
+<div class="grain" aria-hidden="true"></div>
+<script src="assets/js/halftone-maps.js" defer=""></script>
+<script src="assets/js/theme.js" defer=""></script>
 
-      <div class="doc-section">
-        <h2>6. Data Retention</h2>
-        <p>Contact form messages are retained only as long as necessary to respond to your inquiry. License records are kept for the duration of your purchase to support validation and support requests. You may request deletion of your data at any time by emailing us.</p>
-      </div>
-
-      <div class="doc-section">
-        <h2>7. Security</h2>
-        <p>We take reasonable technical and organisational measures to protect the information we collect from loss, misuse, and unauthorised access. However, no method of transmission over the internet or electronic storage is 100% secure, and we cannot guarantee absolute security.</p>
-      </div>
-
-      <div class="doc-section">
-        <h2>8. Legal Disclosure &amp; Business Transfers</h2>
-        <p>We may disclose your information where required to do so by law, or where we believe in good faith that disclosure is necessary to comply with a legal obligation, protect and defend our rights or property, investigate possible wrongdoing, or protect the safety of our users or the public.</p>
-        <p>If Juggernaut Music Group is involved in a merger, acquisition, or sale of assets, your information may be transferred as part of that transaction. We will notify you of any such change and any choices you may have.</p>
-      </div>
-
-      <div class="doc-section">
-        <h2>9. Your Rights</h2>
-        <p>Depending on your location, you may have rights to access, correct, or delete personal data we hold about you. To exercise any of these rights, contact us at <a href="mailto:info@selectahub.com">info@selectahub.com</a>.</p>
-      </div>
-
-      <div class="doc-section">
-        <h2>10. Children's Privacy</h2>
-        <p>Selecta Hub is not directed at anyone under 16. We do not knowingly collect personal information from anyone under 16. If you believe we have inadvertently collected such data, please contact us and we will promptly delete it.</p>
-      </div>
-
-      <div class="doc-section">
-        <h2>11. Changes to This Policy</h2>
-        <p>We may update this Privacy Policy from time to time. When we do, we will revise the "Last updated" date at the top of this page. Continued use of our site or products after changes constitutes your acceptance of the updated policy.</p>
-      </div>
-
-      <div class="doc-section">
-        <h2>12. Contact</h2>
-        <p>Questions about this Privacy Policy? Reach us at <a href="mailto:info@selectahub.com">info@selectahub.com</a>.</p>
-      </div>
-    </div>
-    </main>
-  </div>
-
-  <div class="wrap">
-    <footer>
-      <div class="foot-row">
-        <span class="foot-copy">© 2026 Juggernaut Music Group. All rights reserved.</span>
-        <div class="foot-links">
-          <a href="mailto:info@selectahub.com" class="foot-link">info@selectahub.com</a>
-          <a href="privacy.html" class="foot-link">Privacy Policy</a>
-          <a href="terms.html" class="foot-link">Terms of Use</a>
-        </div>
-        <div class="foot-social">
-          <a href="https://www.instagram.com/selecta.hub/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg></a>
-          <a href="https://x.com/selectahub" target="_blank" rel="noopener noreferrer" aria-label="X"><svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.747l7.73-8.835L1.254 2.25H8.08l4.253 5.622zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
-          <a href="https://www.tiktok.com/@selecta.hub" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><svg viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.27 6.27 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.18 8.18 0 004.79 1.52V6.78a4.85 4.85 0 01-1.02-.09z"/></svg></a>
-        </div>
-      </div>
-    </footer>
-  </div>
-
-  <script>
-    const hamburger = document.getElementById('hamburger');
-    const mobileMenu = document.getElementById('mobileMenu');
-    function setMobileMenu(open) {
-      mobileMenu.classList.toggle('open', open);
-      hamburger.classList.toggle('open', open);
-      hamburger.setAttribute('aria-expanded', open ? 'true' : 'false');
-    }
-    hamburger.addEventListener('click', e => {
-      e.stopPropagation();
-      setMobileMenu(!mobileMenu.classList.contains('open'));
-    });
-    mobileMenu.addEventListener('click', e => e.stopPropagation());
-    document.addEventListener('click', () => setMobileMenu(false));
-    document.addEventListener('keydown', e => {
-      if (e.key === 'Escape') setMobileMenu(false);
-    });
-    mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
-      setMobileMenu(false);
-    }));
-  </script>
-
+<script>(function(){var h=document.documentElement,b=document.querySelector('.hd__burger');if(!b)return;function set(o){h.classList.toggle('menu-open',o);b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Close menu':'Menu')}b.addEventListener('click',function(){set(!h.classList.contains('menu-open'))});document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false)});matchMedia('(min-width:900px)').addEventListener('change',function(e){if(e.matches)set(false)});document.querySelectorAll('.menu a').forEach(function(a){a.addEventListener('click',function(){set(false)})})})()</script>
 </body>
-</html>

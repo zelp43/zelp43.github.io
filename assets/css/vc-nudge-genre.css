@@ -1,0 +1,5 @@
+@font-face{font-family:"VC Nudge";src:url("../fonts/VCNudgeExtraBold.otf") format("opentype");font-weight:800;font-style:normal;font-display:swap}
+html body h1.d,html body .pl-h,html body .era .era__n,html body .era .era__p,html body .era .era__p *{font-family:"VC Nudge",var(--druk),sans-serif!important;font-weight:800!important;font-style:normal!important}
+
+.era__bonus{display:block;margin-top:6px;font:700 12px/1.4 var(--text);letter-spacing:.1em;text-transform:uppercase;color:var(--orange)}
+.era--hot .era__bonus{color:var(--ink)}
