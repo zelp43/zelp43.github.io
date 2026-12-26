@@ -1,0 +1,9 @@
+.soonwrap__o p.cd{top:36vh;padding:14px 12px 15px}
+.soonwrap__o p.cd{font-family:var(--wide);font-weight:700}
+.cd__h{display:block;font-size:clamp(17px,5vw,48px);line-height:1.1;letter-spacing:.01em}
+.cd__row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;max-width:400px;margin:11px auto 0}
+.cd__u{display:block;font-size:clamp(19px,5.6vw,42px)}
+.cd__u b{display:block;font-weight:700;line-height:1;color:var(--orange);font-variant-numeric:tabular-nums}
+.cd__u small{display:block;margin-top:6px;font:700 9px/1 var(--wide);letter-spacing:.1em}
+/* no prices while locked: they come back on their own when the Pool opens */
+.soonwrap [inert] .era__p,.soonwrap [inert] .era__save{visibility:hidden}
