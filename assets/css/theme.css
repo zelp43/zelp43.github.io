@@ -29,7 +29,7 @@
 .menu a:active .menu__go{color:var(--ink)}
 .menu li{opacity:0;transform:translateY(14px);transition:opacity .4s,transform .5s var(--ease)}
 .menu-open .menu li{opacity:1;transform:none}
-.menu-open .menu li:nth-child(2){transition-delay:.05s}.menu-open .menu li:nth-child(3){transition-delay:.1s}.menu-open .menu li:nth-child(4){transition-delay:.15s}.menu-open .menu li:nth-child(5){transition-delay:.2s}.menu-open .menu li:nth-child(6){transition-delay:.25s}.menu-open .menu li:nth-child(7){transition-delay:.3s}
+.menu-open .menu li:nth-child(2){transition-delay:.05s}.menu-open .menu li:nth-child(3){transition-delay:.1s}.menu-open .menu li:nth-child(4){transition-delay:.15s}.menu-open .menu li:nth-child(5){transition-delay:.2s}.menu-open .menu li:nth-child(6){transition-delay:.25s}.menu-open .menu li:nth-child(7){transition-delay:.3s}.menu-open .menu li:nth-child(8){transition-delay:.35s}
 .menu__foot{margin-top:auto;padding-top:28px;color:var(--mute);display:flex;justify-content:space-between;gap:14px}
 .menu__foot a{display:inline;padding:0;font:700 10.5px/1.3 var(--wide);letter-spacing:.08em;color:var(--cream);overflow:visible}.menu__foot a:after{display:none}
 }
@@ -45,3 +45,12 @@ html .veil{display:none!important}
 .soonwrap__o{position:absolute;inset:0;z-index:5;background:rgba(10,10,8,.38)}
 .soonwrap__o p{position:sticky;top:44vh;margin:0;padding:18px 12px;text-align:center;font:900 clamp(64px,13vw,170px)/.9 var(--druk);text-transform:uppercase;color:var(--cream);background:rgba(10,10,8,.72);border-block:2px solid var(--orange)}
 .kit__soon{display:inline-block;padding:14px 22px;border:1px solid currentColor;opacity:.7;font:700 11px/1.4 var(--wide);letter-spacing:.1em;text-transform:uppercase}
+.soc{position:relative;background:var(--ink);color:var(--cream);padding:clamp(28px,4vw,48px) 0 clamp(36px,5vw,64px);border-top:1px solid var(--line)}
+.soc__row{display:grid;gap:18px;align-items:center;padding-inline:var(--pad)}
+@media(min-width:800px){.soc__row{grid-template-columns:auto 1fr;gap:32px}}
+.soc__t{margin:0}
+.soc__links{display:flex;flex-wrap:wrap;gap:6px}
+.soc__a{display:inline-flex;align-items:center;justify-content:center;width:52px;height:52px;border:0;color:var(--cream);text-decoration:none;font:800 clamp(14px,1.2vw,17px)/1 "VC Nudge",var(--druk),sans-serif;letter-spacing:.06em;text-transform:uppercase;transition:background .15s,color .15s}
+.soc__a svg{width:22px;height:22px;fill:currentColor;flex:none}
+.soc__a:hover,.soc__a:focus-visible{color:var(--orange)}
+@media(max-width:799px){.soc__links{gap:0}.soc__a{justify-content:flex-start;width:auto;min-width:44px;height:44px}}
