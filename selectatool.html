@@ -500,5 +500,7 @@ html body #plans .tierp .tierp__inc li:last-child{padding-right:48px}
 <script>(function(){document.querySelectorAll('.mx__head [data-c]').forEach(function(h){h.setAttribute('role','button');h.setAttribute('tabindex','0');function go(){var t=document.querySelector('.tab[data-t="'+h.dataset.c+'"]');if(t)t.click()}h.addEventListener('click',go);h.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}})})})()</script>
 <script>(function(){document.addEventListener("click",function(e){var a=e.target.closest("[data-go]");if(!a)return;e.preventDefault();var g=a.dataset.go;if(g==="pro"){var t=document.querySelector('.tab[data-t="pro"]');if(t)t.click();var h=document.querySelector("#plans .tabs");if(h)h.scrollIntoView({block:"start"})}else{var el=document.getElementById(g);if(el)el.scrollIntoView({block:"start"})}})})()</script>
 <script>(function(){var b=document.getElementById('cmpBtn'),m=document.getElementById('compare');if(!b||!m)return;function set(o){m.classList.toggle('is-shut',!o);b.setAttribute('aria-expanded',String(o));b.firstElementChild.textContent=o?'Hide Comparison':'Show Tier Comparison'}set(location.hash==='#compare');b.addEventListener('click',function(){set(m.classList.contains('is-shut'))})})()</script>
+<!-- TEMPORARY New Year sale: remove after Jan 2, 2027 (see assets/js/newyear-sale.js) -->
+<script src="assets/js/newyear-sale.js?v=20261231"></script>
 </body>
 </html>
