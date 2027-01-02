@@ -343,7 +343,7 @@ html body #plans .tierp .tierp__inc li:last-child{padding-right:48px}
 </section>
 <section class="s s-dark" id="plans">
   <div class="wrap">
-    <div class="head head--flat sec-head"><h2 class="d" data-lines=""><span class="ln" style="--i:0"><span>Pricing</span></span><span class="ln" style="--i:1"><span>&amp; features</span></span></h2><p class="lede" data-r="">Pay once, own it forever.</p><p class="plat" data-r="">macOS 12 and later, Windows 10 and 11 <span>|</span> Version 2.3.6 for Mac, 2.2.2 for Windows</p></div>
+    <div class="head head--flat sec-head"><h2 class="d" data-lines=""><span class="ln" style="--i:0"><span>Pricing</span></span><span class="ln" style="--i:1"><span>&amp; features</span></span></h2><p class="lede" data-r="">Pay once, own it forever.</p><p class="plat" data-r="">macOS 12 and later, Windows 10 and 11 <span>|</span> Version <span data-version></span> for Mac, <span data-windows-version></span> for Windows</p></div>
     <div class="tabs" role="tablist" aria-label="Plans">
       <button class="tab" type="button" role="tab" data-t="trial" aria-selected="false">Free trial</button>
       <button class="tab" type="button" role="tab" data-t="basic" aria-selected="false">Basic</button>
@@ -479,7 +479,7 @@ html body #plans .tierp .tierp__inc li:last-child{padding-right:48px}
       <div><h3>Sold through Gumroad</h3><p>Selecta Tool is sold securely through Gumroad. Your purchase, license key and download are all managed there.</p></div>
       <div><h3>Direct purchase</h3><p>Prefer not to use Gumroad? Direct purchases are available, reach out via <a href="mailto:info@selectahub.com">info@selectahub.com</a> or our social channels.</p><ul><li>Zelle</li><li>CashApp</li><li>PayPal</li><li>Interac E-Transfer</li><li>Scotiabank</li><li>National Commercial Bank</li></ul></div>
       <div><h3>Multi-seat &amp; corporate</h3><p>Pro Plus covers three machines on one license key. Need more? Add seats at the intro price for up to 60 days after your purchase. For business, radio station and sound system licenses, email <a href="mailto:info@selectahub.com">info@selectahub.com</a>.</p></div>
-      <div><h3>Windows support</h3><p>Windows is currently on v2.2.2. Mac is on v2.3.6. Windows does not yet include Verify &amp; Resume Backup, Move Track or copying between libraries. Selecta to Serato, Apple Music Auto Import and Apple Music Cleanup are Mac only.</p></div>
+      <div><h3>Windows support</h3><p><span data-win-behind hidden>Windows is currently on v<span data-windows-version></span>. Mac is on v<span data-version></span>. </span>Windows does not yet include Verify &amp; Resume Backup, Move Track or copying between libraries. Selecta to Serato, Apple Music Auto Import and Apple Music Cleanup are Mac only.</p></div>
     </div>
   </div>
 </section>
@@ -494,6 +494,8 @@ html body #plans .tierp .tierp__inc li:last-child{padding-right:48px}
 <div class="grain" aria-hidden="true"></div>
 <script src="assets/js/halftone-maps.js" defer=""></script>
 <script src="assets/js/theme.js" defer=""></script>
+<script src="assets/js/version.js"></script><script>/* Build numbers come from assets/js/version.js. Bump them there only. */
+document.querySelectorAll("[data-version]").forEach(function(n){n.textContent=APP_VERSION});document.querySelectorAll("[data-windows-version]").forEach(function(n){n.textContent=WINDOWS_VERSION});if(!isVersionAtLeast(WINDOWS_VERSION,APP_VERSION))document.querySelectorAll("[data-win-behind]").forEach(function(n){n.hidden=false});</script>
 <script>(function(){var h=document.documentElement,b=document.querySelector('.hd__burger');if(!b)return;function set(o){h.classList.toggle('menu-open',o);b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Close menu':'Menu')}b.addEventListener('click',function(){set(!h.classList.contains('menu-open'))});document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false)});matchMedia('(min-width:900px)').addEventListener('change',function(e){if(e.matches)set(false)});document.querySelectorAll('.menu a').forEach(function(a){a.addEventListener('click',function(){set(false)})})})()</script>
 <script>(function(){var tabs=[].slice.call(document.querySelectorAll('.tab'));if(!tabs.length)return;var mx=document.getElementById('compare');function show(t){tabs.forEach(function(b){var on=b.dataset.t===t;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});[].slice.call(document.querySelectorAll('.tierp')).forEach(function(p){p.hidden=p.dataset.p!==t});mx.setAttribute('data-sel',t)}tabs.forEach(function(b){b.addEventListener('click',function(){show(b.dataset.t)})});show('pro')})()</script>
 <script>(function(){var b=document.getElementById('revBtn');if(!b)return;var x=[].slice.call(document.querySelectorAll('[data-extra]'));var n=x.length+3;b.addEventListener('click',function(){var open=b.getAttribute('aria-expanded')==='true';x.forEach(function(e){e.hidden=open});b.setAttribute('aria-expanded',String(!open));b.firstElementChild.textContent=open?'Show all '+n+' reviews':'Show fewer reviews'})})()</script>

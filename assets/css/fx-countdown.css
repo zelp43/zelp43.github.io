@@ -1,0 +1,5 @@
+/* Pack 2 countdown, inside its own row */
+.era--count{opacity:1}
+.era--count .era__p{color:var(--cream)}
+.era--count .cd{grid-column:1/-1;font-family:var(--wide);font-weight:700;text-transform:uppercase}
+.era--count .cd__row{margin:0}

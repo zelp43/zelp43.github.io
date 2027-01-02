@@ -29,7 +29,9 @@
   if (typeof DOWNLOADS !== 'undefined') {
     document.querySelectorAll('[data-dl]').forEach(function(a) {
       var url = DOWNLOADS[a.dataset.dl];
-      if (url) a.href = url;
+      if (!url) return;
+      a.href = url;
+      if (a.dataset.dl === 'walkthrough') a.querySelector('span').textContent = 'Video';
     });
   }
 

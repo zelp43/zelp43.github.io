@@ -16,9 +16,10 @@ const DOWNLOADS = {
   manual:      R2 + '/Selecta-Tool-2.x-User-Manual.pdf',
 
   // ── WALKTHROUGH VIDEO ──
-  // Paste the video URL here and the "Watch the walkthrough" button on
-  // selectatool.html goes live on its own. While this is an empty string the
-  // button renders greyed and labelled "Coming soon", so nothing 404s.
+  // Paste the video URL here and the "Walkthrough video" row on
+  // the Selecta Tool hand-out pages (tooldownload etc.) goes live on its own.
+  // While this is an empty string the row says "Coming soon" and isn't clickable.
+  // selectatool.html has its own button to swap by hand (see the comment there).
   walkthrough: '',
 };
 

@@ -164,7 +164,7 @@ html{scroll-behavior:smooth}
 .era__sum b{display:block;font-size:1.25em}
 @media(max-width:600px){.era--soon{grid-template-columns:1fr auto}.era--soon .era__go{display:none}}
 </style>
-<link rel="stylesheet" href="assets/css/vc-nudge-genre.css"></head>
+<link rel="stylesheet" href="assets/css/vc-nudge-genre.css"><link rel="stylesheet" href="assets/css/pool-countdown.css"><link rel="stylesheet" href="assets/css/fx-countdown.css"></head>
 <body class="t-pool">
 <a class="skip" href="#main">Skip to the content</a>
 <!-- BEGIN sections: header-group -->
@@ -190,7 +190,7 @@ html{scroll-behavior:smooth}
     <h2 class="sr">SelectaFX packs</h2>
     <ul class="era-list">
 <li data-r="" style="--i:0"><a class="era era--hot" href="https://juggernautmusic.gumroad.com/l/soundefx1" target="_blank" rel="noopener noreferrer"><span class="era__n">Pack 1</span><span class="era__y era__sum"><b>250+ sounds</b>Pull ups, lasers, sirens, explosions, sweeps, stabs &amp; hits</span><span class="era__p">$24.99</span><span class="era__go" aria-hidden="true">&rarr;</span></a></li>
-<li data-r="" style="--i:1"><div class="era era--soon"><span class="era__n">Pack 2</span><span class="era__y"></span><span class="era__p">Coming soon</span><span class="era__go" aria-hidden="true"></span></div></li>
+<li data-r="" style="--i:1"><div class="era era--soon" data-pack="2"><span class="era__n">Pack 2</span><span class="era__y"></span><span class="era__p">Coming soon</span><span class="era__go" aria-hidden="true"></span></div></li>
 <li data-r="" style="--i:2"><div class="era era--soon"><span class="era__n">Pack 3</span><span class="era__y"></span><span class="era__p">Coming soon</span><span class="era__go" aria-hidden="true"></span></div></li>
     <li data-r="" style="--i:3"><div class="era era--soon"><span class="era__n">Free</span><span class="era__y">Free sound effects</span><span class="era__p">Coming soon</span><span class="era__go" aria-hidden="true"></span></div></li>
     </ul>
@@ -208,6 +208,7 @@ html{scroll-behavior:smooth}
 <div class="grain" aria-hidden="true"></div>
 <script src="assets/js/halftone-maps.js" defer=""></script>
 <script src="assets/js/theme.js" defer=""></script>
+<script src="assets/js/fx-countdown.js"></script>
 <script>(function(){var h=document.documentElement,b=document.querySelector('.hd__burger');if(!b)return;function set(o){h.classList.toggle('menu-open',o);b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Close menu':'Menu')}b.addEventListener('click',function(){set(!h.classList.contains('menu-open'))});document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false)});matchMedia('(min-width:900px)').addEventListener('change',function(e){if(e.matches)set(false)});document.querySelectorAll('.menu a').forEach(function(a){a.addEventListener('click',function(){set(false)})})})()</script>
 </body>
 </html>

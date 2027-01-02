@@ -103,7 +103,7 @@ html body .dl__card .btn.btn[aria-disabled]{background:none;color:rgba(10,10,8,.
 .dl__docs a{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:14px 0;text-decoration:none;color:var(--ink)}
 .dl__docs a strong{font:800 20px/1 "VC Nudge",var(--druk),sans-serif;text-transform:uppercase}
 .dl__docs a span{font:800 12px/1 "VC Nudge",var(--druk),sans-serif;letter-spacing:.1em;text-transform:uppercase;color:rgba(10,10,8,.6);text-align:right}
-.dl__docs a:hover strong{text-decoration:underline;text-decoration-color:var(--orange);text-underline-offset:4px}
+.dl__docs a[href]:hover strong{text-decoration:underline;text-decoration-color:var(--orange);text-underline-offset:4px}
 @media(max-width:560px){html body .dl__card .btn.btn{width:100%}.dl__spec div{grid-template-columns:1fr;gap:2px}}
 
 [hidden]{display:none!important}
